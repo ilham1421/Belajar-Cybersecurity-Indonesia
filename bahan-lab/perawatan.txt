@@ -1,0 +1,5 @@
+Ringkasan latihan: laptop Nara, satu pagi. Semua nama aplikasi dan kejadian rekaan.
+08.00 | APT | Pembaruan PembacaKelas tersedia
+08.10 | APT | Pembaruan KalenderKelas terpasang
+08.20 | Antivirus | Objek: jadwal.txt | Tidak ada temuan
+08.30 | Iklan | Laptop terkena virus. Pasang pembersih sekarang.

@@ -1,0 +1,11 @@
+Jam,Layanan,Situs,Protokol,Kode
+08.00,Jadwal,kelas.example,HTTPS,200
+08.02,RuangGuru,kelas.example,HTTPS,403
+08.04,PosterLama,kelas.example,HTTPS,404
+08.06,Toko,seragam.example,HTTPS,200
+08.07,Toko,seragam-kelas.example,HTTPS,200
+11.49,Tugas,kelas.example,HTTPS,200
+11.50,Tugas,kelas.example,HTTPS,503
+11.50,Jadwal,kelas.example,HTTPS,200
+11.52,Tugas,kelas.example,HTTPS,503
+13.00,Tugas,kelas.example,HTTPS,200

@@ -1,0 +1,5 @@
+Layanan,Perangkat,Metode,Status
+Sekolah,Lama,Aplikasi verifikasi,Teruji
+Sekolah,Baru,Aplikasi verifikasi,Belum diuji
+Sekolah,Baru,Passkey,Ditawarkan
+Email,Baru,Passkey,Teruji

@@ -1,0 +1,6 @@
+Jadwal kelas Nara - latihan
+Versi: 2
+Status: disahkan guru
+Hari: Senin
+Jam masuk: 08.00
+Ruang: B

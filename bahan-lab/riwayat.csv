@@ -1,0 +1,8 @@
+Kasus,Terjadi,Diketahui,Kegiatan,Hasil
+A,08.14,08.20,Perubahan email pemulihan,Berhasil
+A,07.30,07.30,Login HP biasa,Berhasil
+A,08.10,08.20,Login perangkat baru,Berhasil
+B,09.01,09.01,Panggilan meminta kode,Ditutup tanpa memberi kode
+B,08.55,09.03,Login perangkat baru,Berhasil
+B,09.05,09.05,Pemeriksaan akses,Akun masih bisa dibuka
+B,09.00,09.00,Permintaan persetujuan masuk,Ditolak

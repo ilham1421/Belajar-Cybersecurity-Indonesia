@@ -1,0 +1,175 @@
+# 16. AI, data pribadi, dan suara tiruan
+
+**Lab hari ini:** bersihkan permintaan untuk AI dari identitas rekaan dan periksa hasilnya tanpa mengirim apa pun.
+
+**Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab) dan [draf permintaan](../bahan-lab/draf/permintaan.txt). Pilih alat sendiri. Hasil akhir berupa draf baru di Home, bukan pesan ke layanan AI.
+
+<details open name="sesi-16">
+<summary>Tahap 1-3 | Tutup bagian ini sebelum latihan ingatan</summary>
+
+## 1. Analogi: minta bantuan menulis
+
+Nara meminta teman merapikan satu kalimat di buku hariannya. Ia bisa menyalin kalimat itu ke secarik kertas. Temannya bisa membantu tanpa membaca halaman lain.
+
+## 2. Inti AI dan privasi
+
+- **AI** atau kecerdasan buatan bisa menyusun kalimat dari instruksi dan bahan yang kamu kirim.
+- **Data pribadi** bisa membantu mengenali seseorang, misalnya nama, foto wajah, atau nomor siswa.
+- Setiap layanan punya aturan sendiri tentang cara menyimpan dan memakai masukan.
+- AI juga bisa meniru wajah atau suara seseorang. Tiruan yang meyakinkan ini sering disebut **deepfake**.
+
+**Pindai cepat:** cari istilah untuk tiruan wajah atau suara yang meyakinkan.
+
+## 3. Temukan pola: hasil sama, bahan berbeda
+
+Nara ingin menanyakan jam masuk besok kepada guru. Ia membandingkan dua cara meminta bantuan AI dalam contoh rekaan ini.
+
+| Bahan yang diberikan | Hasil |
+| --- | --- |
+| A. Permintaan menulis pesan sopan beserta tangkapan layar grup berisi nama dan nomor teman | Draf pertanyaan yang sopan tentang jam masuk besok. |
+| B. Permintaan menulis pesan sopan kepada guru tentang jam masuk besok | Draf pertanyaan yang sama jelasnya. |
+
+Informasi apa yang bisa Nara buang tanpa mengurangi manfaat jawaban? Buat satu pertanyaan untuk memutuskan apakah suatu data perlu dikirim.
+
+**Jawab dulu:** `16.3 | Saya pilih ... | Yang bisa dibuang: ... | Sebelum mengirim saya tanya: ...`
+
+<details>
+<summary>Cek jawaban tahap 3</summary>
+
+**Hasil pindai:** deepfake.
+
+Pilih B. AI perlu tahu tujuan, penerima secara umum, dan nada pesan. Nomor teman tidak membantu menyusun pertanyaan. Coba tanyakan, "Kalau bagian ini saya hapus, apakah tugasnya masih bisa selesai?"
+
+Suara akrab belum memastikan identitas pengirim. Untuk permintaan uang, konfirmasi lewat kontak yang sudah kamu kenal sebelumnya.
+
+<details>
+<summary>Pendalaman opsional: data yang dikirim dan suara yang diterima</summary>
+
+### Saat kamu yang mengirim informasi
+
+Satu foto kartu pelajar bisa memuat nama, nomor siswa, wajah, dan nama sekolah sekaligus. Jika draf perlu menyebut nama, gunakan penanda `[nama]` lalu lengkapi sendiri setelah draf selesai. Jangan masukkan sandi atau kode verifikasi.
+
+> Contoh permintaan: "Bantu tulis pesan sopan kepada guru untuk memastikan jam masuk kelas besok."
+
+### Saat kamu yang menerima pesan
+
+Mendengar suara yang akrab belum membuktikan siapa pengirimnya atau apakah permintaannya benar. Untuk permintaan uang atau data, periksa lewat jalur yang sudah kamu percaya sebelum pesan itu datang.
+
+</details>
+
+</details>
+
+</details>
+
+<details name="sesi-16">
+<summary>Buka tahap 4 setelah menjawab tahap 3</summary>
+
+## 4. Tantangan ingatan: draf izin tidak masuk
+
+Nara ingin membuat pesan izin tidak masuk kelas. Ia berencana melampirkan foto kartu pelajar, nomor telepon, alamat rumah, dan informasi bahwa ia tidak hadir hari Senin.
+
+**Tanpa melihat catatan**, pilah data yang perlu dan tidak perlu. Susun satu kalimat permintaan kepada AI, bukan surat izin lengkap. Tunjukkan cara menyediakan tempat untuk nama tanpa menyebut nama asli. Cukup tulis di sini, tidak perlu mengirim apa pun ke layanan lain.
+
+**Jawab dulu:**
+
+```text
+16.4
+Perlu: ... | Tidak perlu: ...
+Permintaan ke AI: "Bantu saya ..."
+```
+
+<details>
+<summary>Cek jawaban tahap 4</summary>
+
+Nara perlu menyampaikan kepada guru bahwa ia tidak hadir hari Senin. Foto kartu pelajar, nomor telepon, dan alamat rumah bisa dihilangkan tanpa mengubah maksud pesan.
+
+> "Bantu saya menyusun pesan sopan kepada guru bahwa saya tidak bisa masuk kelas hari Senin, dengan `[nama]` sebagai pengganti nama saya."
+
+Nara bisa mengisi namanya sendiri pada draf sebelum mengirim pesan kepada guru.
+
+</details>
+
+</details>
+
+<details name="sesi-16">
+<summary>Tahap 5 | Lab praktik: bersihkan draf secara lokal</summary>
+
+## 5. Lab praktik: minta bantuan tanpa menyertakan identitas
+
+**Analisis:** Nara menerima pesan suara dari nomor baru yang meminta uang. Alat pemeriksa menyebutnya "kemungkinan asli". Ia ingin bantuan merapikan kalimat penundaan. Informasi mana yang diperlukan untuk tugas menulis itu?
+
+**Praktik mandiri di Kali:** baca `draf/permintaan.txt`. Buat salinan yang masih menjelaskan situasi dan tujuan Nara, tetapi tidak menyebut nama, nomor siswa atau penanda kontak. Simpan, buka lagi, lalu periksa `Nara`, `SISWA-042`, `KONTAK-BIRU` dan `Dita`. Cek juga apakah nada dan maksud permintaan masih jelas.
+
+<details>
+<summary>Petunjuk jika buntu | Sunting salinan dan uji ulang</summary>
+
+Boleh gunakan **Save As** di editor teks Kali dengan nama baru di Home. Alternatif di terminal dari `bahan-lab`: baca draf dulu. Jika baris pertama memang hanya berisi identitas, `1d` melewatinya pada hasil. `s/.../.../g` mengganti semua kemunculan nama yang dipilih.
+
+```bash
+cat draf/permintaan.txt
+lab=$(mktemp -d "$HOME/nara16-XXXXXX")
+sed '1d;s/Dita/seorang teman/g' draf/permintaan.txt > "$lab/permintaan.txt"
+cat "$lab/permintaan.txt"
+grep -Eic 'Nara|SISWA-042|KONTAK-BIRU|Dita' "$lab/permintaan.txt"
+```
+
+Pencarian terakhir menghitung baris yang memuat salah satu identitas tanpa membedakan huruf besar dan kecil. Hasil `0` berarti tidak ada kecocokan, bukan jaminan bahwa semua informasi pribadi sudah hilang. Baca lagi hasilnya.
+
+</details>
+
+**Kreasi:** tulis satu kalimat konfirmasi untuk jalur yang sudah dipercaya. Tentukan apa yang kamu tunda bila belum ada jawaban.
+
+**Bukti praktik:** `16.5 | Identitas yang masih ditemukan: ... | Tujuan yang tersisa: ... | Cara konfirmasi: ... | Saya tunda ...`
+
+Sebelum mengecek, tandai penilaianmu tentang permintaan uang: `yakin` atau `ragu`.
+
+<details>
+<summary>Cek hasil lab tahap 5</summary>
+
+**Berhasil jika** tidak satu pun dari empat identitas ditemukan dan tujuan "menunda transfer dengan sopan" masih jelas. Jika tujuan ikut hilang, ambil kembali hanya kalimat yang diperlukan. Hasil pemeriksa suara tidak membuktikan siapa pengirim permintaan saat ini.
+
+**Praktik:** tunda transfer. Lewat jalur yang sudah dikenal, tanyakan, "Aku menerima permintaan uang dari nomor baru, apa benar kamu yang mengirimnya?"
+
+</details>
+
+</details>
+
+<details name="sesi-16">
+<summary>Buka tahap 6 setelah membahas tahap 5</summary>
+
+## 6. Metakognisi: apakah hasil alat mengubah pikiranmu?
+
+Bayangkan pesan yang sama tanpa hasil pemeriksa suara. Apakah keputusanmu berbeda? Jelaskan mengapa kamu memberi bobot besar atau kecil pada kata "kemungkinan".
+
+**Jawab dulu:** `16.6 | Tadi saya ... | Tanpa hasil alat saya ... | Yang masih perlu dipastikan: ...`
+
+<details>
+<summary>Contoh refleksi tahap 6</summary>
+
+"Saat membaca 'kemungkinan asli', saya jadi lebih yakin. Padahal saya tetap belum tahu apakah teman saya meminta uang sekarang. Saya akan memisahkan penilaian rekaman dari konfirmasi permintaan."
+
+</details>
+
+</details>
+
+<details name="sesi-16">
+<summary>Buka tahap 7 setelah menjawab tahap 6</summary>
+
+## 7. Self-Management: siapkan respons saat terdesak
+
+Pilih waktu untuk berlatih mengucapkan satu kalimat penundaan dan satu pertanyaan konfirmasi. Rencanakan apa yang kamu lakukan jika kontak tepercaya belum menjawab. Pakai cerita saja.
+
+**Rencanaku:** `16.7 | Kapan: ... | Target: ... | Jika ... saya ... | Hasil nanti: ...`
+
+<details>
+<summary>Contoh rencana tahap 7</summary>
+
+"Sesudah makan siang, saya akan mengucapkan dua kalimat tanpa catatan. Jika dalam simulasi teman belum bisa dihubungi, saya latihan mengatakan bahwa saya akan menunggu sebelum mengambil keputusan."
+
+</details>
+
+</details>
+
+Rujukan: [R25 - Kanada, privasi saat menggunakan AI](https://www.getcybersafe.gc.ca/en/blogs/why-you-should-never-give-your-personal-information-ai) | [R40 - OJK, penipuan menggunakan AI](https://www.ojk.go.id/id/berita-dan-kegiatan/info-terkini/Pages/Satgas-PASTI-Imbau-Masyarakat-Waspadai-Penipuan-Menggunakan-AI.aspx).
+
+[Sebelumnya](../minggu-3/15-berbagi-di-cloud.md) | [Daftar sesi](../README.md) | [Lanjut ke 17: Gangguan layanan](./17-dos-dan-ddos.md)

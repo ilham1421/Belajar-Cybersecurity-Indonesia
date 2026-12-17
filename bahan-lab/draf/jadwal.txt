@@ -1,0 +1,6 @@
+Jadwal kelas Nara - latihan
+Versi: 3
+Status: menunggu persetujuan
+Hari: Senin
+Jam masuk: 09.00
+Ruang: C
