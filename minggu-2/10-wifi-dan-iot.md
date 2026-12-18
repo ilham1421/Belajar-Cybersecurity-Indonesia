@@ -13,9 +13,9 @@ Tamu yang ingin duduk di ruang depan tidak memerlukan kunci lemari arsip atau we
 
 ## 2. Inti jaringan rumah
 
-- **Sandi Wi-Fi** untuk bergabung. **Sandi admin router** untuk mengubah pengaturan jaringan.
+- **Sandi Wi-Fi** untuk bergabung. **Sandi admin router** memberi pengelola akses ke pengaturan jaringan.
 - **Jaringan tamu** bisa disetel terpisah dari perangkat rumah.
-- **WPA3 Personal** adalah pilihan yang lebih kuat untuk perangkat yang mendukungnya. Beberapa perangkat lama masih memakai **WPA2 dengan AES**.
+- **WPA** adalah keluarga aturan perlindungan Wi-Fi. Angka 2 dan 3 menunjukkan generasinya. **WPA3 Personal** lebih kuat untuk perangkat yang mendukungnya. Beberapa perangkat lama masih memakai **WPA2 dengan AES**. AES menyandikan data agar tidak mudah dibaca orang lain.
 - **IoT** (*Internet of Things*) mencakup benda seperti kamera atau lampu yang terhubung ke jaringan. Perangkat ini juga punya pengaturan dan pembaruan.
 
 **Pindai cepat:** cari jenis sandi yang dipakai untuk mengubah pengaturan jaringan.
@@ -103,7 +103,7 @@ Di luar rumah, nama Wi-Fi yang tampil di HP hanyalah label. Konfirmasikan jaring
 
 ## 5. Lab praktik: Wi-Fi di kafe keluarga
 
-**Analisis:** pelanggan hanya perlu internet. Kamera untuk pemilik. Periksa pembagian perangkat dalam [inventaris kafe rekaan](../bahan-lab/jaringan.csv). `Zona` menyatakan kelompok perangkat, `ModeWiFi` menyatakan perlindungan sambungannya.
+**Analisis:** pelanggan hanya perlu internet. Kamera untuk pemilik. Duga di kelompok mana kamera seharusnya berada. Periksa [inventaris kafe rekaan](../bahan-lab/jaringan.csv), yaitu daftar perangkat. `Zona` menyatakan kelompok perangkat, `ModeWiFi` menyatakan perlindungan sambungannya.
 
 **Praktik di Kali:** gunakan nama kolom di baris pertama untuk menentukan posisi `Alat` dan `ModeWiFi`. Buat dua tampilan dengan `grep` dan `cut`: alat tamu saja, lalu alat privat saja. Hitung setiap kelompok dan temukan mode kamera. Tidak perlu tersambung ke Wi-Fi atau mengubah router.
 
@@ -116,7 +116,11 @@ grep ',Tamu,' jaringan.csv | cut -d, -f1,6
 grep ',Privat,' jaringan.csv | cut -d, -f1,6
 ```
 
-`grep` menyaring baris berdasarkan zona. `cut` menyisakan nama alat dan mode. Pastikan kedua perintah memakai zona berbeda.
+**Arti tiap baris:**
+
+1. `head -n 1` menampilkan satu baris teratas `jaringan.csv`. Hitung posisi kolom dari kiri, mulai dari 1.
+2. `grep ',Tamu,'` mengambil baris yang memuat nilai `Tamu` di antara dua koma. `|` meneruskannya ke `cut`. Opsi `-d,` memberi tahu `cut` bahwa pemisahnya koma. `-f1,6` menampilkan kolom 1 dan 6 saja, yaitu `Alat` dan `ModeWiFi`.
+3. `grep ',Privat,'` memilih zona privat. `| cut -d, -f1,6` menampilkan dua kolom yang sama untuk kelompok ini. Hitung baris di masing-masing hasil. Tabel asli tidak berubah.
 
 </details>
 
@@ -127,11 +131,43 @@ grep ',Privat,' jaringan.csv | cut -d, -f1,6
 Sebelum mengecek, tandai rancanganmu untuk memisahkan akses pelanggan dan pemilik: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika daftar tamu dan privat sama, bandingkan dulu dua kata yang dicari oleh `grep`. Jika kolom kedua hasilnya alamat IP, hitung lagi posisi `ModeWiFi` pada judul asli. Nomor pada `-f` mengacu pada kolom sebelum dipotong.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** hasil pertama berisi satu tablet, hasil kedua tiga perangkat termasuk kamera berlabel `WPA2-AES`. Label privat di tabel belum membuktikan jaringan benar-benar terpisah. Pemilik tetap perlu mengatur pemisahan jaringan dan izin menonton rekaman.
+**Contoh hasil** untuk tamu:
+
+```text
+Tablet,WPA3
+```
+
+Untuk privat:
+
+```text
+HP,WPA3
+Kamera,WPA2-AES
+Laptop,WPA3
+```
+
+**Cara membaca:** satu baris mewakili satu alat. Di kiri koma ada nama alat dan di kanan ada mode perlindungannya. Zona diketahui dari kata yang kamu pilih saat menyaring.
+
+**Berhasil jika** kamu menghitung satu alat tamu dan tiga alat privat, termasuk kamera dengan `WPA2-AES`. Label privat di tabel belum membuktikan jaringan benar-benar terpisah. Pemilik tetap perlu mengatur pemisahan jaringan dan izin menonton rekaman.
 
 **Praktik:** "Silakan konfirmasi jaringan tamu kepada staf di kasir. Jika dua jaringan masih tidak bisa dibedakan, gunakan data seluler atau tunda koneksi."
+
+</details>
+
+**Tantangan mandiri:** seorang teman menyangka semua perangkat yang memakai WPA3 ada di zona yang sama. Saring baris dengan mode `WPA3` lalu tampilkan hanya nama alat dan zona. Cari dua baris yang bisa menguji pendapatnya.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+Pada `grep 'WPA3' jaringan.csv | cut -d, -f1,5`, `grep` memilih baris yang memuat `WPA3`. Tanda `|` meneruskannya ke `cut`, yang memakai koma sebagai pemisah dan menampilkan kolom 1 dan 5. `Tablet,Tamu` dan `Laptop,Privat` memakai mode sama, tetapi zonanya berbeda.
 
 </details>
 

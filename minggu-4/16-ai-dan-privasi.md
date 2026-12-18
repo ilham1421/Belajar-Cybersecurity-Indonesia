@@ -1,6 +1,6 @@
 # 16. AI, data pribadi, dan suara tiruan
 
-**Lab hari ini:** bersihkan permintaan untuk AI dari identitas rekaan dan periksa hasilnya tanpa mengirim apa pun.
+**Lab hari ini:** bersihkan permintaan untuk kecerdasan buatan (AI) dari identitas rekaan dan periksa hasilnya tanpa mengirim apa pun.
 
 **Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab) dan [draf permintaan](../bahan-lab/draf/permintaan.txt). Pilih alat sendiri. Hasil akhir berupa draf baru di Home, bukan pesan ke layanan AI.
 
@@ -13,7 +13,7 @@ Nara meminta teman merapikan satu kalimat di buku hariannya. Ia bisa menyalin ka
 
 ## 2. Inti AI dan privasi
 
-- **AI** atau kecerdasan buatan bisa menyusun kalimat dari instruksi dan bahan yang kamu kirim.
+- **AI** bisa menyusun kalimat dari instruksi dan bahan yang kamu kirim. Permintaan ini sering disebut *prompt*. Di sini artinya pesan kepada AI, berbeda dari tanda siap mengetik di terminal.
 - **Data pribadi** bisa membantu mengenali seseorang, misalnya nama, foto wajah, atau nomor siswa.
 - Setiap layanan punya aturan sendiri tentang cara menyimpan dan memakai masukan.
 - AI juga bisa meniru wajah atau suara seseorang. Tiruan yang meyakinkan ini sering disebut **deepfake**.
@@ -96,24 +96,36 @@ Nara bisa mengisi namanya sendiri pada draf sebelum mengirim pesan kepada guru.
 
 ## 5. Lab praktik: minta bantuan tanpa menyertakan identitas
 
-**Analisis:** Nara menerima pesan suara dari nomor baru yang meminta uang. Alat pemeriksa menyebutnya "kemungkinan asli". Ia ingin bantuan merapikan kalimat penundaan. Informasi mana yang diperlukan untuk tugas menulis itu?
+**Analisis:** Nara menerima pesan suara dari nomor baru yang meminta uang. Alat pemeriksa menyebutnya "kemungkinan asli". Nara ingin bantuan merapikan kalimat penundaan. Sebelum menyunting, duga apakah permintaannya masih bisa dipahami jika semua nama dihilangkan.
 
 **Praktik mandiri di Kali:** baca `draf/permintaan.txt`. Buat salinan yang masih menjelaskan situasi dan tujuan Nara, tetapi tidak menyebut nama, nomor siswa atau penanda kontak. Simpan, buka lagi, lalu periksa `Nara`, `SISWA-042`, `KONTAK-BIRU` dan `Dita`. Cek juga apakah nada dan maksud permintaan masih jelas.
 
 <details>
 <summary>Petunjuk jika buntu | Sunting salinan dan uji ulang</summary>
 
-Boleh gunakan **Save As** di editor teks Kali dengan nama baru di Home. Alternatif di terminal dari `bahan-lab`: baca draf dulu. Jika baris pertama memang hanya berisi identitas, `1d` melewatinya pada hasil. `s/.../.../g` mengganti semua kemunculan nama yang dipilih.
+Boleh gunakan **Save As** di editor teks Kali dengan nama baru di Home. Jika memakai terminal, mulai dari `bahan-lab` dan baca draf dulu.
 
 ```bash
 cat draf/permintaan.txt
+```
+
+**Artinya:** `cat` menampilkan seluruh isi `permintaan.txt` dari folder `draf` tanpa mengeditnya. Lanjutkan dengan perintah berikut hanya jika baris pertama memang berisi identitas saja.
+
+```bash
 lab=$(mktemp -d "$HOME/nara16-XXXXXX")
 sed '1d;s/Dita/seorang teman/g' draf/permintaan.txt > "$lab/permintaan.txt"
 cat "$lab/permintaan.txt"
 grep -Eic 'Nara|SISWA-042|KONTAK-BIRU|Dita' "$lab/permintaan.txt"
 ```
 
-Pencarian terakhir menghitung baris yang memuat salah satu identitas tanpa membedakan huruf besar dan kecil. Hasil `0` berarti tidak ada kecocokan, bukan jaminan bahwa semua informasi pribadi sudah hilang. Baca lagi hasilnya.
+**Arti tiap baris:**
+
+1. `mktemp -d` membuat folder baru di `$HOME`. Enam `X` diganti karakter acak. `lab=$(...)` menyimpan alamatnya agar bisa dipakai lewat `$lab`.
+2. `sed` mengolah teks draf. `1d` melewati baris pertama. Tanda `;` memisahkan dua instruksi. `s/Dita/seorang teman/g` mengganti setiap kemunculan `Dita` dengan `seorang teman` (`g` berarti semua kemunculan pada satu baris). `>` menyimpan hasil di folder baru tanpa mengubah draf asli.
+3. `cat` kali ini membaca salinan dari `$lab`. Periksa apakah tujuan permintaan masih jelas.
+4. `grep -Eic` mencari empat penanda di salinan. `-E` membuat `|` di dalam pola berarti "atau", `-i` mengabaikan perbedaan huruf besar dan kecil, dan `-c` menghitung baris yang cocok.
+
+Hasil `0` berarti tidak ada kecocokan dengan empat penanda tadi. Informasi pribadi lain masih mungkin tertinggal. Baca lagi hasilnya.
 
 </details>
 
@@ -124,11 +136,37 @@ Pencarian terakhir menghitung baris yang memuat salah satu identitas tanpa membe
 Sebelum mengecek, tandai penilaianmu tentang permintaan uang: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika nama masih muncul, periksa apakah kamu membaca salinan di folder kerja atau draf asli di `draf`. Jika hasil pencarian `0` tetapi teksnya kosong, bandingkan dengan draf asli. Ambil kembali hanya kalimat yang menjelaskan situasi dan tujuan menulis.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** tidak satu pun dari empat identitas ditemukan dan tujuan "menunda transfer dengan sopan" masih jelas. Jika tujuan ikut hilang, ambil kembali hanya kalimat yang diperlukan. Hasil pemeriksa suara tidak membuktikan siapa pengirim permintaan saat ini.
+**Contoh hasil** dari cara terminal:
+
+```text
+Ada pesan suara yang mengaku dari seorang teman dan meminta uang.
+Bantu saya menulis jawaban sopan untuk menunda transfer sampai saya bisa memastikan permintaan ini.
+0
+```
+
+**Cara membaca:** dua baris pertama adalah isi salinan. Angka `0` berasal dari pencarian empat penanda identitas. Jika kamu menyunting dengan editor, susunan kalimatmu boleh berbeda.
+
+**Berhasil jika** keempat penanda hilang dan tujuan menunda transfer dengan sopan masih jelas. Hasil pemeriksa suara tidak membuktikan siapa pengirim permintaan saat ini.
 
 **Praktik:** tunda transfer. Lewat jalur yang sudah dikenal, tanyakan, "Aku menerima permintaan uang dari nomor baru, apa benar kamu yang mengirimnya?"
+
+</details>
+
+**Tantangan mandiri:** di tab baru editor teks, ketik contoh rekaan `Balas lewat KONTAK-HIJAU.` Tekan **Ctrl+F** untuk mencari `KONTAK-BIRU`, lalu cari `KONTAK-` saja. Bandingkan hasilnya. Putuskan apa yang harus dibuang sebelum meminta bantuan menulis. Jangan kirim teks itu.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+Pencarian pertama tidak menemukan apa pun. Pencarian kedua menemukan awalan `KONTAK-`. Daftar empat penanda lama bisa melewatkan kontak lain. Hilangkan kalimat tambahan itu karena cara menghubungi Nara tidak diperlukan untuk menyusun penundaan.
 
 </details>
 

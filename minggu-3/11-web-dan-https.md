@@ -1,8 +1,8 @@
 # 11. Cara kerja web dan HTTPS
 
-**Lab hari ini:** temukan awal percakapan TLS. Lalu periksa dua alamat toko yang sama-sama berhasil dibuka. Bedakan bukti tentang koneksi dari bukti tentang toko.
+**Lab hari ini:** lihat awal percakapan untuk melindungi koneksi. Lalu periksa dua alamat toko yang sama-sama mendapat balasan berhasil. Bedakan bukti tentang koneksi dari bukti tentang toko.
 
-**Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab), [rekaman kelas](../bahan-lab/kelas.pcapng) dan [catatan web](../bahan-lab/web.csv). Pilih alat untuk masing-masing berkas sebelum membuka petunjuk.
+**Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab), [rekaman kelas](../bahan-lab/kelas.pcapng) dan [catatan web](../bahan-lab/web.csv). Catatan kejadian yang disimpan sistem disebut **log**. Pilih alat untuk masing-masing berkas sebelum membuka petunjuk.
 
 <details open name="sesi-11">
 <summary>Tahap 1-3 | Tutup bagian ini sebelum latihan ingatan</summary>
@@ -15,8 +15,8 @@ Nara meminta jadwal di loket. Petugas bisa memberikan jadwal, menolak permintaan
 
 - **Browser** bertindak sebagai peminta (*client*). Ia mengirim permintaan atau *request*.
 - **Server** mengirim balasan atau *response*. Balasan bisa memuat isi halaman dan kode status.
-- **HTTP** mengatur pertukaran pesan itu. Kode status merangkum hasil satu permintaan.
-- **HTTPS** memakai TLS untuk melindungi koneksi antara browser dan alamat yang dibuka.
+- **HTTP** adalah aturan bertukar pesan web. Kode status berupa tiga angka yang merangkum hasil satu permintaan.
+- **HTTPS** adalah HTTP yang dilindungi **TLS** (*Transport Layer Security*). TLS mengatur cara browser dan server menyepakati perlindungan dan menyandikan data yang dikirim.
 
 **Pindai cepat:** temukan istilah Inggris untuk balasan dari server.
 
@@ -44,7 +44,7 @@ Tidak. Pada ketiga baris ada balasan, termasuk saat halaman ditolak atau tidak d
 <details>
 <summary>Pendalaman opsional: permintaan, kode status, dan HTTPS</summary>
 
-Di sesi 09, HP Nara sudah menemukan alamat server sekolah. Sekarang Nara ingin **membuka jadwal**, bukan sekadar mengetahui alamatnya. Browser seperti Chrome bertindak sebagai **client**, pihak yang meminta. **Server** adalah pihak yang menjawab.
+Di rekaman sesi 09, laptop Nara sudah menemukan alamat server sekolah. Sekarang Nara ingin **membuka jadwal**, bukan sekadar mengetahui alamatnya. Browser seperti Firefox bertindak sebagai **client**, pihak yang meminta. **Server** adalah pihak yang menjawab.
 
 ```text
 Browser  -- permintaan (request): minta jadwal -->  Server
@@ -127,7 +127,7 @@ Nara berhasil dikenali sebagai murid. Penolakan terjadi saat server memeriksa iz
 
 ## 5. Lab praktik: dua toko, dua alamat
 
-**Analisis:** pada bukti pembelian lama, toko keluarga Nara tercatat sebagai `seragam.example`. Ada penawaran seragam dari pesan baru. Cari bukti yang membedakan kedua alamat.
+**Analisis:** pada bukti pembelian lama, toko keluarga Nara tercatat sebagai `seragam.example`. Ada penawaran seragam dari pesan baru. Duga apakah dua alamat berbeda bisa sama-sama mendapat kode `200`. Tentukan bagian alamat yang akan kamu bandingkan.
 
 **Praktik di Kali:** gunakan dua sumber yang berbeda. Rekaman kelas **bukan** rekaman kedua toko. Tidak perlu membuka situs apa pun.
 
@@ -137,15 +137,23 @@ Nara berhasil dikenali sebagai murid. Penolakan terjadi saat server memeriksa iz
 <details>
 <summary>Petunjuk | Buka rekaman dan pilih baris pada log</summary>
 
-Di **Wireshark > File > Open**, buka `kelas.pcapng`. Urutkan menurut **No.** dan bandingkan **Source**, **Destination** serta **Info** pada dua baris terakhir. Klik masing-masing dan lihat bagian **Transport Layer Security** di rincian. Jangan memulai perekaman.
+Di **Wireshark > File > Open**, buka `kelas.pcapng`. Urutkan menurut **No.** dan bandingkan **Source**, **Destination** serta **Info** pada dua baris terakhir. Klik masing-masing dan lihat bagian **Transport Layer Security** di rincian. Jika perlu, buka lagi [panduan panel Wireshark di sesi 09](../minggu-2/09-ip-dns-dan-router.md). Jangan memulai perekaman.
 
-Di terminal dari `bahan-lab`, tampilkan judul dan pilih baris yang cocok. Tanda `$` di pola terakhir berarti akhir baris.
+Di terminal dari `bahan-lab`, baca catatan di `web.csv`.
 
 ```bash
 head -n 1 web.csv
 grep ',Toko,' web.csv
 grep ',404$' web.csv
 ```
+
+**Arti tiap baris:**
+
+1. `head -n 1` menampilkan satu baris paling atas, yaitu nama kolom. Cari posisi `Layanan` dan `Kode`.
+2. `grep ',Toko,'` menampilkan baris yang memuat nilai `Toko` di antara dua koma. Bandingkan alamat pada kolom `Situs`.
+3. `grep ',404$'` memilih baris yang diakhiri dengan `,404`. Koma menandai awal kolom terakhir dan `$` berarti akhir baris. Angka `404` di tengah alamat tidak ikut terpilih hanya karena angkanya sama.
+
+Semua hasil berasal dari catatan lokal. Perintah ini tidak membuka situs.
 
 </details>
 
@@ -156,13 +164,44 @@ grep ',404$' web.csv
 Sebelum mengecek, tandai penilaianmu tentang keaslian toko: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika dua sapaan tidak terlihat, pastikan rekaman yang dibuka `kelas.pcapng`, hapus penyaring tampilan dan buka rincian TLS pada paket 6 dan 7. Jika mencari kode toko di sana, pindah ke `web.csv`. Di tabel itu, kolom terakhir adalah kode, bukan bagian dari alamat situs.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** kamu menemukan `Client Hello` dari laptop pada baris 6 dan `Server Hello` dari server pada baris 7. Rekaman berhenti di awal perundingan TLS. Tidak ada balasan HTTP yang menunjukkan isi jadwal atau kode status.
+**Contoh hasil** dari dua sumber berbeda. Ringkasan dua baris terakhir Wireshark:
 
-Di `web.csv`, alamat yang dikenal muncul pukul 08.06. Pukul 08.07 ada tambahan `-kelas`. Keduanya tercatat menggunakan HTTPS dengan hasil 200. Catatan itu belum membuktikan kedua toko punya pemilik yang sama. Baris 404 adalah `PosterLama`.
+```text
+6  192.0.2.12    -> 203.0.113.80  Client Hello
+7  203.0.113.80  -> 192.0.2.12    Server Hello
+```
+
+Hasil dua pencarian di log web:
+
+```text
+08.06,Toko,seragam.example,HTTPS,200
+08.07,Toko,seragam-kelas.example,HTTPS,200
+08.04,PosterLama,kelas.example,HTTPS,404
+```
+
+**Cara membaca:** panah menunjukkan arah paket. `Client Hello` adalah sapaan pembuka dari laptop, `Server Hello` balasan dari server. Rekaman berhenti di awal persiapan TLS. Kode HTTP yang kamu baca berasal dari kolom terakhir log, bukan dari dua sapaan.
+
+**Berhasil jika** kamu mengenali alamat lama pukul 08.06 dan tambahan `-kelas` pukul 08.07. HTTPS dan kode 200 pada keduanya belum membuktikan pemiliknya sama. Baris 404 adalah `PosterLama`.
 
 **Praktik:** "Tunda pembayaran karena alamat tokonya berbeda. Kita lanjut hanya jika penawarannya bisa dipastikan lewat toko resmi."
+
+</details>
+
+**Tantangan mandiri:** seorang murid mengira internet putus saat membuka ruang guru. Cari satu baris dengan kode `403` di log. Tulis jam dan nama layanannya. Bandingkan dengan `404` dan jelaskan apakah server sempat menjawab.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+`grep ',403$' web.csv` mencari baris yang berakhir (`$`) dengan `,403`. Hasilnya `08.02,RuangGuru,kelas.example,HTTPS,403`. Pada 403 server menolak permintaan. Pada 404 halaman yang diminta tidak ditemukan. Dalam kedua kasus ada balasan, jadi kode itu sendiri bukan bukti koneksi putus.
 
 </details>
 

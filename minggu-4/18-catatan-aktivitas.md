@@ -109,20 +109,28 @@ Perubahan itu mendesak karena ...
 
 ## 5. Lab praktik: melapor tanpa menuduh
 
-**Analisis:** buka [riwayat rekaan](../bahan-lab/riwayat.csv). Kasus A dan B berbeda. Untuk kasus A, Nara hanya mengenali login dari HP biasa. Temannya menduga seorang murid di kelas melakukan kegiatan lain. Tentukan apa yang bisa dibuktikan dari tabel.
+**Analisis:** buka [riwayat rekaan](../bahan-lab/riwayat.csv). Kasus A dan B berbeda. Untuk kasus A, Nara hanya mengenali login dari HP biasa. Temannya menduga seorang murid di kelas melakukan kegiatan lain. Duga apakah urutan waktu cukup untuk mengetahui siapa yang melakukannya. Periksa apa saja yang dicatat tabel.
+
+`Terjadi` adalah jam ketika kegiatan berlangsung. `Diketahui` adalah jam ketika Nara mengetahuinya. Keduanya bisa berbeda. Urutan kejadian dari yang paling awal sampai yang paling akhir disebut **kronologi**.
 
 **Praktik mandiri di Kali:** pisahkan kasus A tanpa mengubah berkas sumber. Tampilkan jam kejadian, kegiatan dan hasil. Catat baris pertama, urutkan dari kejadian paling awal, lalu periksa apa yang berpindah. Gunakan kolom `Terjadi`, bukan `Diketahui`.
 
 <details>
 <summary>Petunjuk jika buntu | Urutkan sebelum memilih kolom</summary>
 
-Di terminal dari `bahan-lab`, `grep` mengambil kasus A. `sort -t, -k2,2` memakai koma sebagai batas kolom dan mengurutkan berdasarkan kolom kedua saja. `cut` menyisakan kolom yang ingin dibaca.
+Di terminal dari `bahan-lab`, bandingkan urutan asli dengan urutan berdasarkan jam kejadian.
 
 ```bash
 head -n 1 riwayat.csv
 grep '^A,' riwayat.csv | cut -d, -f2,4,5
 grep '^A,' riwayat.csv | sort -t, -k2,2 | cut -d, -f2,4,5
 ```
+
+**Arti tiap baris:**
+
+1. `head -n 1` menampilkan baris pertama `riwayat.csv`. Cari posisi kolom `Terjadi` dan `Diketahui` agar kedua jam tidak tertukar.
+2. `grep '^A,'` mengambil baris yang dimulai (`^`) dengan `A,`, yaitu kasus A. `|` meneruskan hasil ke `cut`. `-d,` memakai koma sebagai pemisah dan `-f2,4,5` menampilkan jam kejadian, kegiatan, dan hasil. Urutannya masih seperti di berkas.
+3. `grep` memilih kasus A lagi. Kali ini `sort` mengurutkan baris sebelum `cut` memilih kolom yang sama. `-t,` memberi tahu `sort` bahwa pemisahnya koma. `-k2,2` berarti mulai dan akhiri pembandingan di kolom 2 saja (`Terjadi`).
 
 Kalau kamu memotong kolom sebelum mengurutkan, nomor kolom bisa berubah. Cek judulnya lagi.
 
@@ -143,11 +151,37 @@ Mohon bantu ...
 Sebelum mengecek, tandai keyakinanmu bahwa laporanmu hanya memuat fakta dan permintaan bantuan: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika catatan kasus B ikut muncul, cek huruf A, tanda `^` dan koma di awal pola. Jika justru kegiatan yang tersusun menurut abjad, periksa apakah `sort` dijalankan sebelum `cut`. Nomor kolom berubah setelah kolom lain dibuang.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** baris pertama berubah dari 08.14 menjadi 07.30. Urutan akhirnya 07.30, 08.10, 08.14. Jika ada kejadian pukul 09, periksa penyaring kasus. Waktu menunjukkan urutan, bukan identitas orang. Semua jam di contoh ini ditulis dengan dua digit pada hari dan zona waktu yang sama.
+**Contoh hasil** kasus A setelah diurutkan menurut `Terjadi`:
+
+```text
+07.30,Login HP biasa,Berhasil
+08.10,Login perangkat baru,Berhasil
+08.14,Perubahan email pemulihan,Berhasil
+```
+
+**Cara membaca:** kiri menunjukkan waktu, tengah kegiatan dan kanan hasil. `Berhasil` menerangkan bahwa kegiatan terlaksana. Kata itu tidak menyebut siapa yang melakukannya.
+
+**Berhasil jika** baris pertama berubah dari 08.14 menjadi 07.30 dan kamu menandai dua kejadian yang tidak dikenali tanpa menuduh orang tertentu. Pengurutan teks jam cocok untuk contoh ini karena formatnya dua digit, pada hari dan zona waktu yang sama.
 
 **Praktik:** "Saya tidak mengenali login berhasil dari perangkat baru pukul 08.10 dan perubahan email pemulihan pukul 08.14. Mohon bantu amankan akun dan periksa perubahan pengaturan pemulihan."
+
+</details>
+
+**Tantangan mandiri:** dua kejadian baru diketahui Nara pada menit yang sama. Tampilkan kolom `Terjadi`, `Diketahui`, dan `Kegiatan` untuk kasus A. Hitung berapa menit jeda untuk setiap kejadian yang tidak dikenali. Tentukan apakah keduanya terjadi bersamaan.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+Pada perintah kasus A, gunakan `cut -d, -f2,3,4` untuk mengambil kolom 2, 3, dan 4 yang dipisahkan koma. Login terjadi 08.10 dan diketahui 08.20, selisih **10 menit**. Perubahan email terjadi 08.14 dan diketahui 08.20, selisih **6 menit**. Waktu diketahui sama, waktu kejadian berbeda.
 
 </details>
 

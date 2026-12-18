@@ -1,6 +1,6 @@
 # 14. Enkripsi dan hash
 
-**Lab hari ini:** ubah satu angka di salinan jadwal, pulihkan, lalu bandingkan tiga hasil dengan satu acuan SHA-256.
+**Lab hari ini:** ubah satu angka di salinan jadwal, pulihkan, lalu bandingkan tiga hasil dengan satu acuan. Acuan di sini adalah sidik jari isi jadwal yang dihitung dengan SHA-256 sebelum perubahan.
 
 **Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab) dan [jadwal resmi rekaan](../bahan-lab/resmi/jadwal.txt). Pilih cara mengecek keutuhan tanpa mengubah sumber.
 
@@ -13,7 +13,7 @@ Nara mengirim catatan dalam kotak berkunci. Penerima juga mendapat tanda pemband
 
 ## 2. Inti enkripsi dan hash
 
-- **Enkripsi** menyandikan isi dengan kunci agar tidak mudah dibaca pihak lain.
+- **Enkripsi** menyandikan isi dengan kunci agar tidak mudah dibaca pihak lain. Kunci di sini adalah data yang dipakai dalam proses penyandian atau pembukaan pesan.
 - **Dekripsi** mengembalikan isi yang tersandi menggunakan kunci yang sesuai.
 - **Hash** adalah tanda ringkas hasil perhitungan atas isi berkas. Untuk membandingkan dua berkas, gunakan cara hitung yang sama.
 
@@ -121,22 +121,41 @@ Guru mengumumkan tanda `BIRU-12`. Tanda milik Nara `BIRU-21`. Ini simbol latihan
 <details>
 <summary>Petunjuk | Simpan satu acuan dan ulangi pemeriksaannya</summary>
 
-Mulai di `bahan-lab`. `cat` menyalin isi jadwal ke folder baru. `cd` berpindah ke sana. Jika ada kesalahan, berhenti sebelum mengedit.
+Mulai di `bahan-lab`. Jika pembuatan folder, penyalinan, atau perpindahan folder gagal, berhenti sebelum mengedit.
 
 ```bash
 lab=$(mktemp -d "$HOME/nara14-XXXXXX")
 cat resmi/jadwal.txt > "$lab/jadwal.txt"
 cd "$lab"
+```
+
+**Arti tiap baris:**
+
+1. `mktemp -d` membuat folder baru di `$HOME`. Enam `X` diganti karakter acak. `lab=$(...)` menyimpan alamat folder itu dengan nama `lab`.
+2. `cat` membaca jadwal resmi. `>` menulis isinya ke `jadwal.txt` di folder baru. Berkas asli tetap di `resmi`.
+3. `cd` berarti *change directory* (pindah folder). `"$lab"` adalah alamat folder kerja tadi. Mulai sekarang, `jadwal.txt` tanpa nama folder menunjuk ke salinan.
+
+```bash
 sha256sum jadwal.txt > acuan.sha256
 sha256sum -c acuan.sha256
 ```
 
-`-c` menghitung ulang hash berkas yang namanya tercantum di acuan, lalu membandingkannya. Catat hasil awal. Sekarang ubah **salinan**. `[.]` berarti titik biasa dalam pola pencarian.
+**Arti tiap baris:**
+
+1. `sha256sum` menghitung sidik jari isi salinan. `>` menyimpan hasil beserta nama berkas ke `acuan.sha256`. Jalankan baris ini **sekali saja** karena `>` bisa menimpa acuan.
+2. `sha256sum -c` berarti periksa (*check*). Perintah ini membaca nama berkas dari acuan, menghitung ulang sidik jarinya, lalu membandingkan keduanya. Catat hasil awal.
+
+Sekarang ubah jam pada **salinan**.
 
 ```bash
 sed -i 's/08[.]00/09.00/' jadwal.txt
 sha256sum -c acuan.sha256
 ```
+
+**Arti tiap baris:**
+
+1. `sed -i` mengedit `jadwal.txt` secara langsung. Pola `s/lama/baru/` berarti ganti teks lama dengan teks baru. Di bagian pencarian, `[.]` berarti titik biasa. Jadi yang dicari `08.00` dan penggantinya `09.00`.
+2. `sha256sum -c` memeriksa salinan yang baru diubah terhadap **acuan awal**, tanpa memperbarui acuan. `OK` berarti cocok, `FAILED` berarti pemeriksaan gagal.
 
 Jika hasil pemeriksaan menyebut hash tidak cocok, catat itu sebagai hasil eksperimen. Pesan **berkas tidak ditemukan** berbeda: periksa folder dahulu. Kembalikan angka dan cek sekali lagi.
 
@@ -144,6 +163,11 @@ Jika hasil pemeriksaan menyebut hash tidak cocok, catat itu sebagai hasil eksper
 sed -i 's/09[.]00/08.00/' jadwal.txt
 sha256sum -c acuan.sha256
 ```
+
+**Arti tiap baris:**
+
+1. `sed -i` membalik penggantian tadi. Kali ini yang dicari `09.00` dan yang ditulis kembali ke salinan `08.00`.
+2. `sha256sum -c` membandingkan isi yang sudah dikembalikan dengan acuan yang sama. Catat hasil ketiga.
 
 </details>
 
@@ -154,11 +178,39 @@ sha256sum -c acuan.sha256
 Sebelum mengecek, tandai penilaianmu tentang bukti dari pengirim: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+- `No such file` berarti berkas tidak ditemukan. Periksa lokasi dengan `pwd` dan nama berkas dengan `ls`. Jangan mengedit jika kamu tidak berada di folder kerja `nara14-...`.
+- Jika semua hasil cocok, cek apakah kamu mengedit salinannya dan apakah acuan dibuat ulang. Jika acuan tertimpa, mulai lagi di folder baru.
+- Jika hasil terakhir masih berbeda, baca salinan. Periksa jam, spasi, dan akhir baris. Jangan mengganti acuan agar pemeriksaan tampak berhasil.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** urutannya cocok, berbeda, lalu cocok lagi. Pada terminal berbahasa Inggris: `OK`, `FAILED`, `OK`. Jika selalu sama, pastikan salinan berubah dan acuan tidak dibuat ulang. Jika hasil terakhir masih berbeda, periksa spasi, baris baru, dan berkas yang kamu edit.
+**Contoh hasil** tiga pemeriksaan pada terminal berbahasa Inggris, hanya baris status:
+
+```text
+jadwal.txt: OK
+jadwal.txt: FAILED
+jadwal.txt: OK
+```
+
+**Cara membaca:** setiap baris membandingkan berkas saat itu dengan acuan awal. Pada pemeriksaan kedua, peringatan bahwa hasil hitung tidak cocok memang diharapkan. Jika pesannya menyebut gagal membuka berkas, isi belum berhasil dibandingkan.
+
+**Berhasil jika** salinan cocok sebelum diubah, berbeda setelah jam diganti, lalu cocok lagi sesudah dipulihkan.
 
 Hash yang cocok hanya menghubungkan isi dengan acuannya. Untuk memastikan versi guru, gunakan acuan dari jalur resmi guru. Kecocokan dengan hash dari pengirim asing tidak menjamin berkas aman.
+
+</details>
+
+**Tantangan mandiri:** setelah hasil terakhir cocok, Nara ingin melihat jadwal dengan ruang D **tanpa menyimpannya**. Gunakan `sed` tanpa `-i` dan tanpa `>` untuk mengganti `Ruang: B` menjadi `Ruang: D` di layar saja. Duga hasil pemeriksaan hash, lalu cek dengan acuan tadi.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+`sed 's/Ruang: B/Ruang: D/' jadwal.txt` menampilkan isi dengan teks `Ruang: B` diganti `Ruang: D`. Tanpa `-i`, perubahan ini tidak disimpan ke berkas. `sha256sum -c acuan.sha256` menghitung ulang dan membandingkan isi di disk. Hasilnya tetap `OK` karena di disk masih tertulis ruang B.
 
 </details>
 

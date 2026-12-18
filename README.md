@@ -2,45 +2,52 @@
 
 Dalam **20 sesi selama 4 minggu**, kamu berlatih melindungi akun, perangkat, dan data. Materi berbahasa Indonesia ini ditujukan untuk pemula. Semua kasus menggunakan data rekaan.
 
-Di sesi pertama, kamu membandingkan dua berkas rapor Nara. Keduanya bisa dibuka dan ukurannya sama. Bagaimana kamu membuktikan apakah nilainya juga sama? Di sesi terakhir, kamu menyusun kronologi login yang tidak dikenal dan menulis laporan singkat berdasarkan catatan aktivitas.
+Di sesi pertama, kamu membandingkan dua berkas rapor Nara. Keduanya bisa dibuka dan ukurannya sama. Bagaimana kamu membuktikan apakah nilainya juga sama? Di sesi terakhir, Nara melihat catatan masuk ke akun yang tidak ia kenali. Kamu mengurutkan kejadiannya dan menulis laporan singkat berdasarkan bukti.
 
-[Siapkan lab](#siapkan-lab) | [Mulai sesi 01](./minggu-1/01-risiko-dan-cia.md) | [Daftar 20 sesi](#daftar-sesi) | [Roadmap dan progres (Excel)](./Roadmap-Cybersecurity-Dasar.xlsx)
+[Materi 00](./00-persiapan-lab.md) | [Mulai sesi 01](./minggu-1/01-risiko-dan-cia.md) | [Daftar 20 sesi](#daftar-sesi) | [Roadmap dan progres (Excel)](./Roadmap-Cybersecurity-Dasar.xlsx)
 
 ## Siapkan lab
 
-Kamu perlu satu laptop yang sudah bisa menjalankan **Kali Linux di VirtualBox**. Baca materi di GitHub atau VS Code. Jalankan perintah di terminal Kali sebagai pengguna biasa, bukan di PowerShell.
+Kamu perlu satu laptop yang sudah bisa menjalankan **Kali Linux di VirtualBox**. VirtualBox menjalankan Kali seperti komputer kedua di dalam jendela Windows. Baca materi di GitHub atau VS Code. Untuk praktik, ketik perintah di **terminal Kali** sebagai pengguna biasa, bukan di PowerShell Windows.
+
+Sudah menyalin bahan ke Kali? Langsung ke [Cek salinan](./00-persiapan-lab.md#cek-salinan). Kalau ada kendala, buka [cara membaca terminal](./00-persiapan-lab.md#membaca-terminal-kali) atau [arti pesan kesalahan](./00-persiapan-lab.md#jika-perintah-bermasalah).
 
 1. **Unduh materi.** Di halaman repositori GitHub, pilih **Code > Download ZIP**, lalu ekstrak arsipnya. Lewati langkah ini jika kamu sudah punya salinan repositori.
-2. **Salin bahan sekali saja.** Ikuti [Materi 00](./00-persiapan-lab.md#salin-folder) untuk menyalin seluruh folder [bahan-lab](./bahan-lab/) ke Home di Kali. Kamu bisa menyalinnya langsung atau lewat CD virtual [Lab-Basic-Kali.iso](./Lab-Basic-Kali.iso). ISO ini hanya berisi bahan latihan, bukan pemasang Kali Linux.
+2. **Salin bahan sekali saja.** Ikuti [Materi 00](./00-persiapan-lab.md#salin-folder) untuk menyalin seluruh folder [bahan-lab](./bahan-lab/) ke Home (folder pribadimu di Kali). Kamu bisa menyalinnya langsung atau lewat CD virtual [Lab-Basic-Kali.iso](./Lab-Basic-Kali.iso). ISO ini hanya berisi bahan latihan, bukan pemasang Kali Linux.
 3. **[Periksa salinan lokal](./00-persiapan-lab.md#cek-salinan).** Pastikan 13 berkas tersedia, kedua versi `jadwal.txt` tetap di folder terpisah, dan `rapor.txt` bisa dibaca setelah CD dilepas. Materi 00 tidak termasuk dalam 20 sesi.
 4. **[Buka sesi 01](./minggu-1/01-risiko-dan-cia.md).** Setiap kali mulai berlatih, buka `bahan-lab` di disk Kali, klik kanan area kosong, lalu pilih **Open Terminal Here**.
 
-Simpan hasil latihan di folder kerja baru di Home sesuai petunjuk sesi. Biarkan bahan asli tetap utuh. Kamu tidak perlu memakai `sudo`, membuka akun asli, atau menguji jaringan.
+Simpan hasil latihan di folder kerja baru di Home sesuai petunjuk sesi. Biarkan bahan asli tetap utuh. Kamu tidak perlu memakai `sudo` (biasanya untuk menjalankan perintah dengan hak administrator), membuka akun asli, atau menguji jaringan.
+
+**Cara membaca perintah Linux:** baca penjelasan tepat di bawah kotak perintah sebelum menekan Enter. Jika ada beberapa baris, nomor penjelasan mengikuti urutannya. Jalankan satu baris setiap kali di terminal yang sama. Mulai minggu kedua, perintah dan penjelasannya ada di bagian **Petunjuk**.
 
 <details>
 <summary>Alat yang diperlukan dan cara membaca perintah</summary>
 
 | Sesi | Alat | Kegunaan |
 | --- | --- | --- |
-| Mulai 01 | Terminal dan editor teks di Kali | Membaca berkas, membandingkan isi, dan menulis hasil. |
-| 08 | Firefox di Kali | Melihat pilihan izin tanpa mengubahnya. Gunakan tabel simulasi jika menunya berbeda. |
-| 09 dan 11 | Wireshark di Kali | Membuka [rekaman latihan](./bahan-lab/kelas.pcapng) lewat **File > Open**. Tidak perlu merekam lalu lintas jaringan. |
+| 00 | [Thunar dan terminal Kali](./00-persiapan-lab.md#cek-salinan) | Membuka folder, memeriksa lokasi dan membaca berkas. |
+| 02 | [Editor teks](./minggu-1/02-phishing.md) | Menulis catatan dan membukanya kembali tanpa mengubah bahan. |
+| 08 | [Firefox](./minggu-2/08-izin-aplikasi.md) | Melihat pilihan izin situs tanpa mengubahnya. |
+| 09 dan 11 | [Wireshark](./minggu-2/09-ip-dns-dan-router.md) | Membaca [rekaman latihan](./bahan-lab/kelas.pcapng) lewat **File > Open**. Tidak perlu merekam jaringan. |
 | Kapan saja | VS Code dan aplikasi spreadsheet di Windows | Membaca materi dan mencatat progres. Keduanya tidak perlu dipasang di Kali. |
 
 Setelah materi dan aplikasi tersedia di laptop, kamu bisa mengerjakan lab tanpa koneksi internet.
 
-- Jalankan perintah satu per satu dari atas ke bawah di jendela terminal yang sama. Tekan Enter setelah setiap baris.
-- `lab=$(mktemp -d "$HOME/nara01-XXXXXX")` membuat folder baru dengan akhiran acak. `$lab` menyimpan lokasinya sampai terminal ditutup. `echo "$lab"` menampilkan lokasi itu untukmu sendiri.
-- `>` menulis hasil ke berkas dan bisa menimpa isi lama. Gunakan hanya nama keluaran yang diberikan di folder kerja baru. Tanda `|` meneruskan hasil ke perintah berikutnya.
+- Baca `head -n 1 rapor.txt` seperti kalimat: **tampilkan dari atas** (`head`), **sebanyak satu baris** (`-n 1`), **dari berkas ini** (`rapor.txt`). Opsi seperti `-n` bisa berbeda arti di perintah lain.
+- `lab=$(mktemp -d "$HOME/nara01-XXXXXX")` membuat folder kerja. `mktemp` memilih nama yang belum dipakai, `-d` meminta folder, `$HOME` menunjuk ke Home dan `XXXXXX` diganti enam karakter acak. Nomor sesi menentukan awalan nama.
+- `$(...)` mengambil hasil perintah di dalam kurung. `lab=` menyimpan hasil itu, yaitu alamat folder. `echo "$lab"` menampilkan alamat tersebut. Saat terminal ditutup, nama pengingat `lab` hilang, tetapi foldernya tetap ada.
+- Tanda petik ganda pada `"$lab"` menjaga alamat tetap satu bagian meski ada spasi. Petik tunggal pada `'PK-07'` meneruskan teks apa adanya ke perintah.
+- `>` menulis hasil ke berkas dan bisa menimpa isi lama. Gunakan hanya nama keluaran yang diberikan di folder kerja baru. `|` di antara dua perintah meneruskan hasil perintah kiri ke perintah kanan.
 - Tabel CSV latihan memakai koma untuk memisahkan kolom. Isinya sengaja sederhana, tanpa koma di dalam nilai. Cara potong kolom di lab tidak cocok untuk semua CSV.
-- Jika muncul `No such file`, periksa lokasi dengan `pwd` dan daftar berkas dengan `ls`. Jika muncul `Read-only file system`, cek apakah kamu mencoba menulis ke CD. Jika terminal tertutup, buka lagi dari `bahan-lab` dan ulangi tahap 5 dengan folder kerja baru.
+- Kalau pembuatan folder gagal, **berhenti sebelum menulis apa pun**. Jika terminal tertutup, buka lagi dari `bahan-lab` dan ulangi pembuatan folder kerja. Jangan menebak alamat `$lab`.
 
 </details>
 
 <details>
 <summary>Perlukah snapshot VirtualBox?</summary>
 
-Tidak perlu. Snapshot bisa menandai kondisi mesin virtual, tetapi memulihkannya dapat menghilangkan pekerjaan yang lebih baru. Untuk mengulang lab, buat folder kerja baru.
+Tidak perlu. *Snapshot* adalah rekaman keadaan mesin virtual pada satu waktu. Memulihkannya dapat menghilangkan pekerjaan yang lebih baru. Untuk mengulang lab, buat folder kerja baru.
 
 [R41 - Oracle VirtualBox, CD virtual dan snapshot](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/working-with-vms.html)
 
@@ -52,7 +59,7 @@ Untuk sesi **20 menit**, sisihkan 3 menit untuk tahap 1-3, 1 menit untuk latihan
 
 ### Belajar mandiri
 
-Buka materi sesi di GitHub atau gunakan **Markdown Preview** di VS Code (`Ctrl+Shift+V`). Tulis jawaban di catatan terpisah karena pratinjau tidak menyimpan isian. Buka bagian **Cek jawaban** setelah mencoba sendiri.
+Buka materi di GitHub atau pilih berkas `.md` dari panel **Explorer** di VS Code. Tekan **Ctrl+Shift+V** untuk membuka **Markdown Preview** (tampilan baca). Klik judul berpanah untuk membuka atau menutup petunjuk. Tulis jawaban di catatan terpisah karena pratinjau tidak menyimpan isian.
 
 | Tahap | Yang kamu lakukan |
 | --- | --- |
@@ -60,11 +67,21 @@ Buka materi sesi di GitHub atau gunakan **Markdown Preview** di VS Code (`Ctrl+S
 | 2. Pindai cepat | Baca inti materi, lalu cocokkan satu petunjuk dengan istilah yang tepat. |
 | 3. Temukan pola | Simpulkan aturan dari contoh sebelum membuka pembahasan. Buka **Pendalaman opsional** jika butuh contoh lain. |
 | 4. Tantangan ingatan | Tutup bagian 1-3. Gabungkan 2-3 konsep untuk menjawab soal tanpa melihat catatan. |
-| 5. Lab praktik | Kerjakan di Kali. Isi **Bukti praktik** dari hasil yang kamu lihat, tandai `yakin` atau `ragu`, lalu buka **Cek hasil lab**. |
+| 5. Lab praktik | Kerjakan di Kali. Isi **Bukti praktik**, tandai `yakin` atau `ragu`, lalu buka **Cek hasil lab**. Coba **Tantangan mandiri** dengan kasus yang sedikit berbeda. |
 | 6. Metakognisi | Bandingkan dugaan awal dengan hasilnya. Sebutkan bukti yang kamu pakai atau lewatkan. |
 | 7. Manajemen diri | Pilih latihan berikutnya, tentukan waktunya, dan siapkan cara lain jika terhambat. Saat kembali, isi **Hasil nanti**. |
 
 Hanya tahap 2 yang melatih kecepatan. Saat mengambil keputusan keamanan, luangkan waktu untuk memeriksa bukti.
+
+### Cara berpikir saat praktik
+
+1. **Amati dan duga.** Sebutkan yang sudah terlihat, lalu tebak hasilnya sebelum mencoba.
+2. **Uji dan catat bukti.** Jalankan satu langkah. Catat angka, baris, atau perubahan yang benar-benar muncul. Kalau tersendat, buka **Jika hasil berbeda** tanpa membuka jawaban.
+3. **Simpulkan dan evaluasi.** Tulis `Buktinya ... | Jadi ... | Yang belum bisa dipastikan ...`. Bandingkan dengan dugaan awal. Kalau keliru, cari petunjuk yang terlewat.
+
+Misalnya, ikon gembok terlihat pada CD. Kamu menduga berkasnya tidak bisa dibaca. Jika baris pertama ternyata tampil, kamu punya bukti bahwa berkas itu bisa dibaca. Kamu belum menguji apakah isinya bisa diubah.
+
+Contoh tampilan di **Cek hasil lab tahap 5** hanya untuk dibandingkan, bukan untuk diketik. Tutup contoh itu sebelum mengerjakan variasinya. Catat `Mandiri | Saya mencoba ... | Hasilnya ... | Kesimpulan saya ...`, lalu buka **Cek tantangan mandiri**. Variasi ini bagian dari waktu praktik, bukan sesi baru.
 
 <details>
 <summary>Contoh membedakan tahap 6 dan 7</summary>
@@ -79,7 +96,11 @@ Dua kali Nara lupa membawa buku saat berkemas pagi hari. Ketika berkemas malam s
 
 ### Belajar dengan pendamping lewat chat
 
-Sertakan README dan materi sesi yang ingin kamu pelajari. Minta pendamping membahas tahap 1-3 bersama, menunggu simpulanmu, lalu memandu tahap 4 sampai 7 satu per satu. Saat praktik, jalankan sendiri setiap langkah di Kali sebelum membahas hasilnya.
+Sertakan README dan materi sesi yang ingin kamu pelajari. Minta pendamping membahas tahap 1-3 bersama, menunggu simpulanmu, lalu memandu tahap 4 sampai 7 satu per satu.
+
+Saat praktik, pendamping mengenalkan aplikasi saat pertama dipakai, lalu memberi **satu langkah setiap kali**. Sebelum kamu menjalankan perintah Linux, pendamping menjelaskan arti nama perintah, fungsi opsi dan tanda, berkas yang dibaca atau diubah, serta cara membaca hasilnya. Pendamping meminta dugaanmu dan menunggu hasil dari Kali sebelum melanjutkan.
+
+Jika hasil berbeda, bahas satu kemungkinan berdasarkan pesan yang muncul. Jangan langsung membuka pembahasan. Setelah lab utama, pendamping memberi kasus mandiri tanpa solusi dan menunggu jawabanmu sebelum refleksi.
 
 Contoh pesan berikut dikirim **di chat, bukan di terminal**:
 
@@ -134,8 +155,9 @@ Kerjakan kasus secara mandiri. Bedakan hal yang bisa kamu buktikan dari hal yang
 
 ## Progres dan sumber
 
-Buka [Roadmap-Cybersecurity-Dasar.xlsx](./Roadmap-Cybersecurity-Dasar.xlsx) di laptop. Di lembar **Roadmap**, perbarui kolom **Status** setiap selesai belajar:
+Buka [Roadmap-Cybersecurity-Dasar.xlsx](./Roadmap-Cybersecurity-Dasar.xlsx) di aplikasi tabel seperti Excel di Windows. Pilih tab **Roadmap** di bawah, cari baris nomor sesi, lalu ubah hanya kolom **Status** dan simpan. Angka progres di atas menghitung sesi berstatus **Selesai**. Materi 00 tidak dihitung.
 
+- **Belum** jika sesi belum dimulai.
 - **Belajar** jika kamu baru membaca atau berhenti di tengah sesi.
 - **Ulangi** jika hasil praktik belum sesuai.
 - **Selesai** jika kamu sudah menjalankan lab, memeriksa bukti, menjelaskan alasannya, serta menulis refleksi dan rencana.

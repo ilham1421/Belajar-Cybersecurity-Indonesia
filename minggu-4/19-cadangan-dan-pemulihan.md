@@ -96,16 +96,16 @@ Gunakan cadangan pukul 09.50 karena masih memuat jadwal yang benar. Pulihkan seb
 
 ## 5. Lab praktik: uji pemulihan jadwal
 
-**Analisis:** Nara harus memulihkan jadwal tanpa menimpa dokumen yang masih ada. Putuskan lebih dulu apa yang perlu cocok selain nama berkas.
+**Analisis:** Nara harus memulihkan jadwal tanpa menimpa dokumen yang masih ada. Duga apakah dua berkas di folder berbeda bisa memiliki hash yang sama. Tentukan bagian jadwal yang juga perlu diperiksa agar Nara tidak salah masuk kelas.
 
 **Praktik mandiri di Kali:** buat folder kerja baru berisi `Cadangan` dan `Hasil`. Siapkan cadangan jadwal resmi, lalu cocokkan dengan sumber. Setelah itu anggap sumber tidak tersedia. Pulihkan ke `Hasil` **hanya dari Cadangan**. Jangan menghapus, memindahkan atau menimpa apa pun.
 
-Buka berkas yang dipulihkan. Buktikan jam, ruang dan keutuhan isinya. Pastikan cadangan masih terbaca. Jangan memulihkan snapshot VM untuk tugas ini.
+Buka berkas yang dipulihkan. Buktikan jam, ruang dan keutuhan isinya. Pastikan cadangan masih terbaca. Jangan memulihkan *snapshot* VM untuk tugas ini. Snapshot merekam keadaan mesin virtual, sehingga pemulihannya bisa memengaruhi pekerjaan lain juga.
 
 <details>
 <summary>Petunjuk jika buntu | Siapkan cadangan lalu tinggalkan folder sumber</summary>
 
-Mulai di terminal dari `bahan-lab`. `mkdir` membuat folder dan `cp` menyalin. Pastikan folder kerja baru, lalu bandingkan sidik jari di kiri nama berkas.
+Mulai di terminal dari `bahan-lab`. Gunakan folder baru karena `cp` bisa menimpa berkas bernama sama di tujuan. Jika pembuatan folder gagal, berhenti sebelum menyalin.
 
 ```bash
 lab=$(mktemp -d "$HOME/nara19-XXXXXX")
@@ -114,7 +114,14 @@ cp resmi/jadwal.txt "$lab/Cadangan/"
 sha256sum resmi/jadwal.txt "$lab/Cadangan/jadwal.txt"
 ```
 
-Lanjut hanya jika kedua hash cocok. Pindah ke folder kerja. Perintah pemulihan tidak lagi memakai `resmi/`.
+**Arti tiap baris:**
+
+1. `mktemp -d` membuat folder kerja baru di `$HOME`. Enam `X` diganti karakter acak. `lab=$(...)` menyimpan alamatnya agar bisa dipakai lewat `$lab`.
+2. `mkdir` (*make directory*) membuat folder. Di sini ada dua alamat tujuan, jadi `Cadangan` dan `Hasil` dibuat berdampingan di dalam `$lab`.
+3. `cp` (*copy*) menyalin dari sumber di kiri (`resmi/jadwal.txt`) ke folder di kanan (`"$lab/Cadangan/"`). Nama berkas tetap `jadwal.txt`. Sumber tidak dipindahkan.
+4. `sha256sum` menghitung sidik jari isi jadwal asli dan cadangan. Bandingkan dua deretan karakter di kiri nama berkas.
+
+Lanjut hanya jika kedua hash cocok. Sekarang anggap folder `resmi` tidak tersedia.
 
 ```bash
 cd "$lab"
@@ -122,6 +129,13 @@ cp Cadangan/jadwal.txt Hasil/
 cat Hasil/jadwal.txt
 sha256sum Cadangan/jadwal.txt Hasil/jadwal.txt
 ```
+
+**Arti tiap baris:**
+
+1. `cd` (*change directory*) memindahkan lokasi kerja terminal ke `"$lab"`. Jika gagal, berhenti. Perintah berikutnya bergantung pada lokasi ini.
+2. `cp` menyalin `jadwal.txt` dari `Cadangan` ke `Hasil`. Kali ini yang menjadi sumber adalah cadangan.
+3. `cat` menampilkan isi jadwal yang dipulihkan di `Hasil`. Baca jam dan ruangnya.
+4. `sha256sum` menghitung sidik jari cadangan dan hasil pemulihan. Cocokkan keduanya untuk memeriksa seluruh isi, termasuk bagian yang tidak kamu baca satu per satu.
 
 </details>
 
@@ -132,11 +146,36 @@ sha256sum Cadangan/jadwal.txt Hasil/jadwal.txt
 Sebelum mengecek, tandai penilaianmu atas hasil pemulihan: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika `cp` tidak menampilkan apa pun, lanjutkan ke pemeriksaan isi. Jika muncul pesan berkas tidak ditemukan, cek lokasi dengan `pwd` dan isi folder dengan `ls`. Setelah berpindah ke folder kerja, kamu seharusnya melihat `Cadangan` dan `Hasil`. Jika hash berbeda, periksa sumbernya dulu dan coba lagi di folder baru. Jangan menimpa cadangan.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** `Hasil/jadwal.txt` menunjukkan pukul 08.00 di ruang B. Cadangan tetap ada. Kedua deretan SHA-256 cocok meskipun jalur berkas berbeda. Jika tidak cocok, periksa versi dan sumber pemulihannya sebelum mencoba lagi di folder baru.
+**Contoh hasil** pemeriksaan terakhir dengan bahan latihan:
+
+```text
+c211f8fb5af95f178902dfc5c940aac83119085296d344d82b4cba0a21b8804c  Cadangan/jadwal.txt
+c211f8fb5af95f178902dfc5c940aac83119085296d344d82b4cba0a21b8804c  Hasil/jadwal.txt
+```
+
+**Cara membaca:** di kiri ada 64 karakter sidik jari SHA-256. Di kanan ada lokasi berkas. Bandingkan **kedua deretan lengkap di terminalmu**. Nama folder memang berbeda. Cara penyimpanan akhir baris dapat membuat angka contoh berbeda dari yang kamu lihat.
+
+**Berhasil jika** hasil pemulihan menunjukkan pukul 08.00 di ruang B, cadangan tetap ada, dan kedua hash cocok.
 
 Dua salinan bisa sama-sama memuat jadwal yang salah. Itulah alasan jam dan ruang ikut diperiksa. Dua folder dan snapshot yang hanya ada di laptop ikut hilang jika laptop hilang. Cadangan sungguhan perlu tempat terpisah yang tetap bisa dijangkau.
+
+</details>
+
+**Tantangan mandiri:** anggap hasil pertama sudah dipakai orang lain. Pulihkan jadwal sekali lagi dari cadangan ke folder baru bernama `UjiKedua` di folder kerja. Biarkan `Hasil` tetap utuh. Tunjukkan bukti bahwa kedua hasil dan cadangan masih bisa dibaca dan isinya cocok.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+Di folder kerja, `mkdir UjiKedua` membuat folder baru. Jika nama sudah ada atau perintah gagal, jangan lanjutkan penyalinan ke situ. Setelah berhasil, `cp Cadangan/jadwal.txt UjiKedua/` menyalin dari cadangan ke folder baru. `sha256sum Cadangan/jadwal.txt Hasil/jadwal.txt UjiKedua/jadwal.txt` membaca ketiga berkas dan menghitung sidik jarinya. Ketiga deretan harus sama.
 
 </details>
 

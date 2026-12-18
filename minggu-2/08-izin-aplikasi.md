@@ -1,6 +1,6 @@
 # 08. Izin aplikasi dan situs
 
-**Lab hari ini:** pilih izin yang cukup untuk satu foto. Bandingkan izin aplikasi rekaan dengan pilihan izin situs di Firefox.
+**Lab hari ini:** pilih izin yang cukup untuk satu foto. Bandingkan izin aplikasi rekaan dengan pilihan izin situs di Firefox. Firefox adalah peramban (*browser*), yaitu aplikasi untuk membuka halaman web.
 
 **Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab), `grep`, [tabel izin](../bahan-lab/izin.csv) dan menu Firefox di Kali. Tidak perlu HP, kamera, mikrofon atau foto asli.
 
@@ -103,9 +103,18 @@ Izin kamera sekali juga tepat jika Nara hanya memindai satu tugas dan HP menyedi
 
 ## 5. Lab praktik: izin untuk satu foto tugas
 
-**Analisis:** Nara ingin mengirim satu foto tugas yang sudah ada di galeri. Ada juga foto keluarga. Bandingkan kebutuhan memilih foto lama dengan mengambil foto baru.
+**Analisis:** Nara ingin mengirim satu foto tugas yang sudah ada di galeri. Ada juga foto keluarga. Duga apakah menolak izin kamera akan menghalangi Nara memilih foto lama. Bandingkan dengan kebutuhan mengambil foto baru.
 
 **Praktik di Kali:** dari terminal di `bahan-lab`, ambil hanya baris aplikasi `Kelas` dengan `grep`. Tulis `Kegiatan | Izin | Keputusan` untuk diskusi suara, mengambil foto baru dan melampirkan foto lama.
+
+<details>
+<summary>Pertama kali membuka pengaturan Firefox</summary>
+
+1. Di menu aplikasi Kali, cari **Firefox** atau **Firefox ESR**. Kita memakai halaman pengaturan bawaan untuk melihat di mana izin situs dikelola.
+2. Buka tombol tiga garis di kanan atas, lalu **Settings** (Pengaturan). Kotak alamat di atas jendela untuk membuka situs. Gunakan kotak pencarian **di dalam halaman pengaturan**.
+3. Di **Privacy & Security > Permissions** (Privasi dan Keamanan > Izin), cari baris **Camera** dan **Microphone**. Tombol di samping masing-masing baris membuka daftar pengaturan situs untuk alat itu. Cukup temukan tombolnya. Tidak perlu mengizinkan akses atau menyimpan perubahan.
+
+</details>
 
 Di **pengaturan Firefox**, cari letak izin kamera dan mikrofon. Cukup temukan kedua pengaturan, tanpa membuka situs, memberikan izin atau mengubah pilihan. Jika Firefox belum tersedia, kerjakan bagian tabel dan catat bahwa perbandingan browser belum dilakukan.
 
@@ -117,7 +126,12 @@ head -n 1 izin.csv
 grep '^Kelas,' izin.csv
 ```
 
-Di Firefox buka **Menu > Settings**. Cari `camera` atau `kamera` di kolom pencarian pengaturan. Lihat bagian **Permissions** dan cari juga `microphone` atau `mikrofon`. Nama panel bisa berbeda antarversi. Jangan kirim nama situs atau tangkapan layar.
+**Arti tiap baris:**
+
+1. `head` membaca dari atas. `-n 1` meminta satu baris pertama `izin.csv`. Gunakan judul kolom untuk membedakan fitur, izin, dan keputusan.
+2. `grep` menampilkan baris yang cocok. Pada `'^Kelas,'`, `^` berarti awal baris dan koma mengakhiri nama aplikasi. Hasilnya hanya baris dengan `Kelas` di kolom pertama. Izin aplikasi tidak berubah.
+
+Nama menu bisa berbeda antarversi. Jangan kirim nama situs atau tangkapan layar.
 
 </details>
 
@@ -128,11 +142,37 @@ Di Firefox buka **Menu > Settings**. Cari `camera` atau `kamera` di kolom pencar
 Sebelum mengecek, tandai penjelasanmu tentang risiko akses galeri: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika menu berbeda, ketik `camera` atau `kamera` di pencarian pengaturan, lalu cari `microphone` atau `mikrofon`. Daftar situs yang kosong bukan bukti kamera rusak. Jika bagian tabel kosong, periksa huruf K besar dan koma pada pola `'^Kelas,'`.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** kamu menemukan mikrofon diizinkan saat dipakai, kamera ditolak, dan lampiran terbatas pada foto pilihan. Penolakan kamera tidak menghalangi pemilihan foto lama pada contoh ini. Menu Firefox mengatur izin situs, bukan izin aplikasi di HP. Keduanya tidak membuktikan foto sudah diunggah.
+**Contoh hasil** pencarian aplikasi Kelas:
+
+```text
+Kelas,Diskusi suara,Mikrofon,Saat digunakan
+Kelas,Ambil gambar,Kamera,Ditolak
+Kelas,Lampiran,Foto,Hanya foto yang dipilih
+```
+
+**Cara membaca:** kolom kedua menunjukkan kegiatan, ketiga menunjukkan apa yang diakses, dan keempat menunjukkan batasnya. Penolakan kamera untuk mengambil gambar tidak menghalangi pemilihan foto lama pada contoh ini.
+
+**Berhasil jika** kamu bisa menjelaskan ketiga keputusan. Di Firefox, cukup tunjukkan letak pengaturan izin **situs** atau catat jika belum menemukannya. Isinya tidak harus sama dengan izin aplikasi HP. Keduanya tidak membuktikan foto sudah diunggah.
 
 Untuk Nara, pilih satu foto, periksa latar dan tujuan pengiriman. Bila tidak ada pilihan terbatas, tanyakan jalur resmi lain kepada guru.
+
+</details>
+
+**Tantangan mandiri:** Nara ingin melihat petunjuk arah, lalu menutup aplikasi. Ganti nama aplikasi yang dicari di tabel menjadi `Peta`. Catat izin dan batas waktunya. Tentukan apakah ada bukti bahwa aplikasi mendapat izin sepanjang waktu.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+`grep '^Peta,' izin.csv` memilih baris yang diawali `Peta,`. Hasilnya `Peta,Petunjuk arah,Lokasi,Saat digunakan`. Tabel menunjukkan izin lokasi selama penggunaan. Ia tidak mencatat izin sepanjang waktu atau riwayat lokasi yang benar-benar dibaca.
 
 </details>
 

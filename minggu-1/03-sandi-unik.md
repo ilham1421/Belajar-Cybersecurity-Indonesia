@@ -1,6 +1,6 @@
 # 03. Satu sandi untuk semua akun?
 
-**Lab hari ini:** hitung kelompok label yang berulang. Uji apa yang berubah ketika satu label diganti.
+**Lab hari ini:** gunakan huruf sebagai penanda (label) untuk tiga sandi rekaan. Hitung berapa akun yang memakai label sama, lalu ganti satu label.
 
 **Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab) dan terminal. Bahannya hanya huruf rekaan. Jangan mengetik sandi atau identitas asli.
 
@@ -96,7 +96,7 @@ Dahulukan email karena memakai P dan membantu pemulihan akun lain. Segera amanka
 
 **Analisis:** tiga posisi berikut mewakili email pemulihan, toko, dan forum. Huruf yang sama berarti sandinya sama. Prediksi apa yang terjadi jika hanya akun pertama berganti label.
 
-**Praktik di Kali:** jalankan baris pertama dan perhatikan susunan hurufnya. Baris kedua menghitung pengulangan. Baris ketiga mengganti label akun pertama. Prediksi angka terbesarnya sebelum menekan Enter.
+**Praktik di Kali:** gunakan huruf rekaan saja. Sebelum menjalankan baris kedua dan ketiga, prediksi angka terbesar yang akan muncul.
 
 ```bash
 printf '%s\n' A A A
@@ -104,7 +104,13 @@ printf '%s\n' A A A | sort | uniq -c
 printf '%s\n' B A A | sort | uniq -c
 ```
 
-`printf` mencetak satu label per baris. `|` meneruskan hasil. `sort` mengurutkan agar label sama bersebelahan. `uniq -c` menghitung label bersebelahan yang sama. Contoh: `2 P` berarti dua akun memakai label P. Catat angka terbesar pada dua hasil hitung.
+**Arti tiap baris:**
+
+1. `printf` menampilkan teks sesuai pola. Dalam `'%s\n'`, `%s` diisi satu huruf dan `\n` berarti pindah baris. Pola diulang untuk setiap `A`.
+2. `printf` membuat daftar yang sama. Setiap `|` meneruskan hasil ke perintah di kanannya. `sort` mengurutkan huruf agar yang sama bersebelahan. `uniq -c` menyatukan baris sama yang berurutan dan menampilkan jumlahnya (`-c`).
+3. `printf` sekarang menerima `B A A`. Hanya label pertama yang berubah. `sort` dan `uniq -c` menghitung ulang kelompoknya. Tidak ada sandi akun yang diubah.
+
+Contoh hasil: `2 P` berarti dua akun memakai label P. Catat angka terbesar pada dua hasil hitung.
 
 **Kreasi:** tekan panah atas untuk memanggil kembali baris terakhir. Ganti kedua `A` dengan dua huruf berbeda yang belum dipakai. Jalankan lagi. Tentukan akun yang akan didahulukan dan alasannya.
 
@@ -113,11 +119,36 @@ printf '%s\n' B A A | sort | uniq -c
 Sebelum mengecek, tandai alasanmu memilih akun pertama: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika yang terlihat hanya deretan huruf, periksa apakah baris hitung lengkap sampai `uniq -c`. Jika semua huruf tercetak di satu baris, periksa `\n` dalam pola `printf`. Itu garis miring terbalik diikuti huruf `n`. Tetap gunakan label rekaan.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
+
+**Contoh hasil** untuk susunan `B A A` setelah diurutkan dan dihitung:
+
+```text
+      2 A
+      1 B
+```
+
+**Cara membaca:** angka di kiri adalah jumlah pemakai label di kanan. Dua akun memakai A dan satu memakai B. Totalnya masih tiga akun. Dari hasil yang sudah diurutkan saja, kamu tidak tahu posisi akun masing-masing.
 
 **Berhasil jika** angka terbesar turun dari `3` ke `2`, lalu `1`. Jika masih `2`, lihat label mana yang berulang. Urutan baris hasil tidak penting.
 
 Email pemulihan didahulukan karena membantu mendapatkan kembali akses ke layanan lain. Dalam penggunaan nyata, pemilik bisa memakai pengelola sandi tepercaya agar tidak perlu menghafal semuanya. Huruf di lab hanya penanda, bukan contoh sandi.
+
+</details>
+
+**Tantangan mandiri:** ada empat akun berurutan `C A C B`. Sebelum menghitung, catat dua posisi yang memakai label sama. Ganti daftar huruf di perintah hitung dengan empat huruf itu. Periksa apakah dua huruf yang awalnya berjauhan ikut terhitung bersama.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+Hasilnya `1 A`, `1 B`, dan `2 C`. `sort` mendekatkan kedua C sebelum `uniq -c` menghitungnya. Posisi 1 dan 3 diketahui dari daftar awal. Tanpa `sort`, dua C yang terpisah akan dihitung dalam kelompok berbeda.
 
 </details>
 

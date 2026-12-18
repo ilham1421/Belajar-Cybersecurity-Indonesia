@@ -13,6 +13,8 @@ Bayangkan rapor kertas. Kamu ingin rapor itu hanya dibaca orang yang berhak, nil
 
 ## 2. Inti keamanan siber
 
+Keamanan siber berarti menjaga data, perangkat, dan layanan digital. **Risiko** menggabungkan dua hal: seberapa mungkin masalah terjadi dan seberapa besar akibatnya. Contohnya, nilai pribadi bisa tersebar jika rapor dikirim ke grup yang salah.
+
 - **Aset** adalah sesuatu yang perlu dijaga, misalnya nilai, akun murid, atau situs sekolah.
 - **Kerahasiaan:** hanya orang yang berhak boleh membaca.
 - **Keutuhan:** isi tetap benar dan tidak berubah tanpa izin.
@@ -22,11 +24,13 @@ Bayangkan rapor kertas. Kamu ingin rapor itu hanya dibaca orang yang berhak, nil
 
 ## 3. Temukan pola: satu grup, dua dokumen
 
-**Coba sekarang:** tampilkan isi rapor di Kali. `cat` membaca berkas tanpa mengubahnya.
+**Coba sekarang:** tampilkan isi rapor di Kali.
 
 ```bash
 cat rapor.txt
 ```
+
+**Artinya:** `cat` berasal dari *concatenate* (menggabungkan). Di sini hanya ada satu berkas, `rapor.txt`, jadi terminal menampilkan seluruh isinya tanpa mengubahnya.
 
 Bayangkan seluruh grup sekolah bisa membaca kedua baris itu. Jadwal untuk umum, sedangkan nilai hanya untuk Nara, keluarga, dan guru. Tidak ada isi yang berubah.
 
@@ -44,7 +48,7 @@ Salin jadwal saja. Bandingkan **siapa yang berhak membaca** dengan **siapa yang 
 <details>
 <summary>Pendalaman opsional: CIA, ancaman, dan risiko</summary>
 
-Keamanan siber menjaga data, perangkat, dan layanan digital dari kerugian. Tiga tujuan di atas sering disebut **CIA Triad**. Hurufnya berasal dari nama masing-masing tujuan dalam bahasa Inggris.
+Tiga tujuan di atas sering disebut **CIA Triad**. Hurufnya berasal dari nama masing-masing tujuan dalam bahasa Inggris.
 
 | Pertanyaan yang kamu pakai | Tujuan keamanan | Tanda ada masalah |
 | --- | --- | --- |
@@ -116,7 +120,7 @@ Jadwal kelas masih bisa dibaca semua murid, tetapi jam masuk berubah dari 08.00 
 
 **Praktik di Kali:** gunakan jendela terminal tahap 3. Kalau langsung ke lab, buka terminal di `bahan-lab` dan baca `cat rapor.txt` dahulu.
 
-**1. Buat salinan yang salah ketik.** `mktemp -d` membuat folder kosong di Home. `sed` mengganti `80` menjadi `08` pada hasil baca. Tanda `>` menyimpan hasil itu sebagai berkas baru, tanpa menyentuh sumber.
+**1. Buat salinan yang salah ketik.** Jalankan satu baris setiap kali. Jika folder baru gagal dibuat, berhenti sebelum baris kedua.
 
 ```bash
 lab=$(mktemp -d "$HOME/nara01-XXXXXX")
@@ -124,9 +128,15 @@ sed 's/80/08/' rapor.txt > "$lab/salinan.txt"
 cat "$lab/salinan.txt"
 ```
 
+**Arti tiap baris:**
+
+1. `mktemp -d` membuat folder baru di `$HOME` (Home kamu). Enam `X` diganti karakter acak. `$(...)` mengambil alamat folder itu, lalu `lab=` menyimpannya dengan nama `lab`.
+2. `sed` menyunting teks yang dibaca dari `rapor.txt`. Pola `'s/80/08/'` berarti ganti (`s`) kemunculan pertama `80` di tiap baris dengan `08`. `>` menulis hasil ke `salinan.txt` di folder `$lab`. Jika berkas tujuan sudah ada, isinya akan tertimpa.
+3. `cat` menampilkan isi salinan. `"$lab/salinan.txt"` berarti berkas `salinan.txt` di folder yang dibuat pada baris pertama. Cocokkan angkanya dengan rapor asli.
+
 Dua baris pertama biasanya tidak mencetak apa pun. Kalau muncul kesalahan, berhenti dan kirim `01.5 | Langkah 1 | Yang muncul: ...` tanpa jalur pribadimu.
 
-**2. Uji dugaanmu.** Jalankan satu baris, baca hasilnya, lalu lanjut. `stat` menampilkan ukuran dalam byte, mulai dari berkas asli. `diff` menunjukkan baris berbeda: `<` dari berkas pertama, `>` dari berkas kedua. Perbedaan di sini memang disengaja.
+**2. Uji dugaanmu.** Ketiga perintah membaca rapor asli terlebih dahulu, lalu salinan. Tidak ada yang mengubah isi berkas.
 
 ```bash
 stat -c '%s byte' rapor.txt "$lab/salinan.txt"
@@ -134,32 +144,79 @@ diff rapor.txt "$lab/salinan.txt"
 sha256sum rapor.txt "$lab/salinan.txt"
 ```
 
-`sha256sum` menghitung **hash**, semacam sidik jari isi berkas. Bandingkan deretan karakter di kiri, bukan nama di kanan. Mana yang bisa menunjukkan letak salah ketik?
+**Arti tiap baris:**
 
-**3. Perbaiki salinan.** `-i` berarti mengedit berkas yang disebut. Pastikan namanya `salinan.txt`. Periksa lagi apakah sidik jarinya cocok.
+1. `stat` menampilkan informasi berkas. `-c` memilih format tampilan. Dalam `'%s byte'`, `%s` diganti angka ukuran berkas. **Byte** adalah satuan ukuran data, bukan jumlah baris. Bandingkan dua angka yang muncul.
+2. `diff` mencari perbedaan baris. Di hasilnya, `<` menandai isi asli dan `>` menandai isi salinan. Di sini `>` hanya penanda di layar, bukan perintah menulis berkas.
+3. `sha256sum` menghitung **hash**, semacam sidik jari isi berkas. **SHA-256** adalah nama cara menghitungnya. Bandingkan seluruh deretan karakter di kiri, bukan nama berkas di kanan.
+
+Mana yang bisa menunjukkan letak salah ketik?
+
+**3. Perbaiki salinan.** Sebelum menekan Enter, pastikan yang akan diedit adalah `salinan.txt`, bukan `rapor.txt`.
 
 ```bash
 sed -i 's/08/80/' "$lab/salinan.txt"
 sha256sum rapor.txt "$lab/salinan.txt"
 ```
 
-**Kreasi:** pilih satu baris untuk seluruh kelas. `grep` mengambil baris yang sesuai; `^` berarti awal baris. Baca hasilnya sebelum memutuskan apakah pengumuman layak dibagikan. Jangan kirim berkasnya.
+**Arti tiap baris:**
+
+1. `sed -i` menyimpan perubahan langsung di berkas yang disebut. `'s/08/80/'` mengganti `08` pertama pada tiap baris yang cocok menjadi `80`.
+2. `sha256sum` menghitung ulang sidik jari rapor asli dan salinan. Periksa apakah keduanya sekarang cocok.
+
+**Kreasi:** pilih satu baris untuk seluruh kelas. Baca hasilnya sebelum memutuskan apakah pengumuman layak dibagikan. Jangan kirim berkasnya.
 
 ```bash
 grep '^Jadwal' rapor.txt > "$lab/pengumuman.txt"
 cat "$lab/pengumuman.txt"
 ```
 
+**Arti tiap baris:**
+
+1. `grep` mencari baris yang cocok di `rapor.txt`. Pada `'^Jadwal'`, tanda `^` berarti awal baris. Hanya baris yang dimulai dengan `Jadwal` yang ditulis oleh `>` ke `pengumuman.txt` di folder kerja.
+2. `cat` menampilkan seluruh isi pengumuman. Periksa apakah ada nilai pribadi yang ikut tersalin.
+
 **Bukti praktik:** `01.5 | Ukuran sama/beda: ... | Angka asli/salinan: ... | Hash sebelum/sesudah perbaikan: ... | Isi pengumuman: ... | Tujuan keamanan yang saya jaga: ...`
 
 Tandai kesimpulanmu `yakin` atau `ragu` sebelum mengecek.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika `diff` tidak menampilkan apa pun dan tidak ada pesan kesalahan, ia tidak menemukan perbedaan. Periksa apakah kamu membandingkan asli dengan salinan **sebelum** memperbaikinya. Kalau kedua nama sama, yang kamu bandingkan hanya satu berkas dengan dirinya sendiri.
+
+Jika ukuran di laptopmu berbeda dari contoh, bandingkan dulu dua ukuran milikmu. Cara menyimpan akhir baris bisa memengaruhi ukuran dan hash. Jangan menyunting sumber untuk mengejar angka contoh.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** ukuran kedua berkas sama, tetapi `diff` memperlihatkan `80` pada asli dan `08` pada salinan. Hash berbeda sebelum perbaikan dan sama sesudahnya. Pengumuman hanya berisi jadwal. Kalau hash selalu sama, cek apakah kamu membandingkan dua nama yang berbeda dan benar-benar mengubah angka.
+**Contoh hasil** `stat` lalu `diff` sebelum perbaikan:
+
+```text
+35 byte
+35 byte
+2c2
+< Nilai Nara: 80
+---
+> Nilai Nara: 08
+```
+
+**Cara membaca:** ukurannya sama. `2c2` berarti baris 2 pada berkas pertama berbeda dari baris 2 pada berkas kedua. Di atas pemisah `---` ada nilai asli, di bawahnya nilai salinan. `diff` menunjukkan letaknya, sedangkan hash hanya memberi pembanding untuk keseluruhan isi.
+
+**Berhasil jika** hash berbeda sebelum perbaikan dan sama sesudahnya. Pengumuman hanya berisi jadwal.
 
 Kedua berkas bisa dibuka (**ketersediaan**), tetapi sempat berbeda isi (**keutuhan**). Memisahkan nilai dari pengumuman menjaga **kerahasiaan**. Tetap baca pengumuman: pencarian satu kata saja bisa melewatkan angka tanpa label.
+
+</details>
+
+**Tantangan mandiri:** temanmu mengira pengumuman rusak karena isinya berbeda dari rapor. Pakai `diff` untuk membandingkan rapor asli dengan pengumuman di folder kerja. Tunjukkan baris yang hilang dan putuskan apakah perlu dikembalikan.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+`diff rapor.txt "$lab/pengumuman.txt"` membaca rapor lebih dulu, lalu pengumuman. Hasil `2d1` dan `< Nilai Nara: 80` menunjukkan baris kedua rapor tidak ada dalam pengumuman. Huruf `d` menjelaskan perbedaannya, tidak menghapus apa pun. Nilai pribadi memang harus tetap di luar pengumuman.
 
 </details>
 

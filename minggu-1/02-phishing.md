@@ -1,6 +1,6 @@
 # 02. Pesan asli atau tipuan?
 
-**Lab hari ini:** cocokkan permintaan pembayaran dengan arsip sekolah dan temukan bukti yang bisa kamu tunjukkan.
+**Lab hari ini:** cocokkan permintaan pembayaran dengan arsip sekolah (catatan yang sudah disimpan) dan temukan bukti yang bisa kamu tunjukkan.
 
 **Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab), terminal di `bahan-lab`, editor teks dan [arsip pameran](../bahan-lab/pameran.txt).
 
@@ -15,7 +15,7 @@ Seorang tamu memakai seragam sekolah dan mengaku disuruh guru mengambil buku. Na
 
 - **Rekayasa sosial** memanfaatkan rasa percaya, takut, atau keinginan membantu untuk memengaruhi keputusan.
 - **Phishing** adalah pengelabuan lewat pesan atau halaman yang menyamar sebagai pihak tepercaya.
-- Perhatikan **tindakan yang diminta**: membaca jadwal, memasang lampiran, membayar, atau memberikan informasi.
+- Perhatikan **tindakan yang diminta**: membaca jadwal, membuka lampiran (berkas yang ikut dikirim), membayar, atau memberikan informasi.
 
 **Pindai cepat:** temukan istilah untuk pesan yang menyamar sebagai pihak tepercaya.
 
@@ -37,7 +37,7 @@ Dita punya bukti dari **jalur lain yang sudah dipercaya**. Nara baru mendengar p
 <details>
 <summary>Pendalaman opsional: cara memeriksa pesan dan lampiran</summary>
 
-Pesan yang benar tentang jadwal pun bisa disertai tautan yang tidak perlu kamu buka. Lampiran adalah berkas yang disertakan dalam pesan. Membuka lampiran dan membaca pemberitahuan adalah dua keputusan berbeda.
+Pesan yang benar tentang jadwal pun bisa disertai tautan, yaitu alamat yang bisa diklik. Membaca pemberitahuan tidak mengharuskanmu membuka tautan atau lampirannya.
 
 ### Cara menilai pesan
 
@@ -57,7 +57,7 @@ Ada pesan yang mengaku dari sekolah dan meminta Nara segera masuk lewat tautan u
 2. Nara tidak meminta perubahan akun. Ada alasan untuk memeriksa, tetapi belum cukup bukti untuk menyimpulkan pesannya palsu.
 3. Nara membuka aplikasi sekolah dari ikon di HP dan memeriksa pemberitahuan di sana. Jika masih ragu, ia bisa menghubungi sekolah lewat kontak yang sudah dikenal.
 
-> Contoh jawaban: Diminta login. Saya tidak meminta perubahan akun, jadi saya akan memeriksa pemberitahuan di aplikasi sekolah tanpa memakai tautan pesan.
+> Contoh jawaban: Saya diminta masuk ke akun (*login*). Saya tidak meminta perubahan akun, jadi saya akan memeriksa pemberitahuan di aplikasi sekolah tanpa memakai tautan pesan.
 
 </details>
 
@@ -100,7 +100,7 @@ B. Isi: ... | Petunjuk: ... | Langkah aman: ...
 
 ## 5. Lab praktik: teman minta transfer
 
-**Analisis:** akun dengan nama teman meminta Nara segera mentransfer biaya masuk pameran `PK-07` ke rekening baru. Tentukan dua hal yang perlu dicocokkan sebelum mempercayai tagihan.
+**Analisis:** akun dengan nama teman meminta Nara segera mentransfer biaya masuk pameran `PK-07` ke rekening baru. Kalau tagihan itu benar, keterangan apa yang kamu harapkan ada di arsip? Tentukan dua hal yang akan kamu cocokkan.
 
 **Praktik di Kali:** guru menyerahkan arsip kepada Nara sebelum pesan datang. Cari kode yang diklaim pengirim, lalu cocokkan nama dan biaya lewat arsip itu.
 
@@ -110,9 +110,26 @@ grep -n 'Kegiatan:' pameran.txt
 grep -n 'Biaya:' pameran.txt
 ```
 
-`grep` mencari teks di dalam berkas. `-n` memberi nomor baris agar kamu bisa menunjukkan letak bukti. Setelah baris pertama, berhenti sejenak. Apa yang masih belum terjawab?
+**Arti tiap baris:**
 
-Di editor teks Kali, tulis dua baris: `Klaim pesan: ...` dan `Keterangan arsip, baris ...: ...`. Jangan salin bagian khusus panitia.
+1. `grep` menampilkan baris di `pameran.txt` yang memuat teks `'PK-07'`. `-n` menambahkan nomor baris di depan hasil. Berhenti sejenak. Apa yang masih belum terjawab?
+2. `grep -n 'Kegiatan:'` mencari nama kegiatan di arsip yang sama. Tanda `:` ikut dicari. Cocokkan nama kegiatan dengan pesan.
+3. `grep -n 'Biaya:'` mencari keterangan biaya. Angka sebelum tanda `:` pertama adalah nomor baris di arsip, bukan jumlah uang.
+
+Ketiga perintah hanya membaca arsip. Berbeda dengan `head -n 1`, `-n` pada `grep` tidak membatasi jumlah baris.
+
+<details>
+<summary>Pertama kali memakai editor teks di Kali</summary>
+
+Editor teks adalah buku catatan untuk mengetik dan menyimpan tulisan. Teks di sini tidak dijalankan sebagai perintah.
+
+1. Buka menu aplikasi Kali. Cari **Mousepad** atau **Text Editor**. Jika namanya berbeda, pakai editor teks yang tersedia.
+2. Pilih **File > New**. Tab di atas menunjukkan dokumen aktif, area kosong di bawahnya tempat menulis. Pastikan yang aktif dokumen baru, bukan `pameran.txt`.
+3. Setelah menulis, tekan **Ctrl+S**, pilih Home dan beri nama baru, misalnya `catatan-pameran.txt`. Jika nama sudah dipakai, pilih nama lain. Buka lagi lewat **File > Open** untuk memastikan kedua baris tersimpan.
+
+</details>
+
+Di editor teks Kali, tulis dua baris: `Klaim pesan: ...` dan `Keterangan arsip, baris ...: ...`. Klaim adalah hal yang dikatakan pengirim dan masih perlu diperiksa. Jangan salin bagian khusus panitia.
 
 **Kreasi:** susun satu kalimat untuk menunda transfer dan pilih jalur konfirmasi yang sudah dikenal. Tidak perlu menghubungi siapa pun.
 
@@ -121,13 +138,39 @@ Di editor teks Kali, tulis dua baris: `Klaim pesan: ...` dan `Keterangan arsip, 
 Sebelum mengecek, tandai keputusanmu tentang transfer: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika tidak ada baris yang tampil, periksa apakah kamu mengetik angka nol di `PK-07`, bukan huruf O. `grep` biasanya membedakan huruf besar dan kecil. Jika teks muncul tanpa nomor, periksa opsi `-n`. Hasil kosong saja belum membuktikan tagihan palsu.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** kamu menemukan `PK-07` untuk Pameran Karya Kelas dan `Biaya: gratis` pada baris 8. Kode yang benar tidak membuat tagihannya benar. Jika kode tidak ditemukan, cek nama berkas dan tanda hubungnya. Jangan menyimpulkan biaya dari acara lain.
+**Contoh hasil** dari tiga pencarian sesuai urutan perintah:
+
+```text
+5:Kode kegiatan: PK-07
+4:Kegiatan: Pameran Karya Kelas
+8:Biaya: gratis
+```
+
+**Cara membaca:** `5`, `4`, dan `8` menunjukkan posisi dalam arsip. Baris 5 muncul dulu karena kode dicari lebih dulu. Kode kegiatannya cocok, tetapi keterangan biaya bertentangan dengan tagihan.
+
+**Berhasil jika** kamu bisa menunjuk bukti tentang kegiatan dan biaya, lalu memilih cara konfirmasi yang tidak bergantung pada pesan baru.
 
 "Aku tunda dulu karena catatan panitia berbeda. Aku akan memastikan langsung ke guru." Kita punya alasan untuk menunda, tetapi belum tahu siapa yang mengirim pesan.
 
 Latihan tambahan opsional: [R09 - Kuis phishing Google](https://phishingquiz.withgoogle.com/?hl=id). Pakai identitas rekaan.
+
+</details>
+
+**Tantangan mandiri:** pesan baru menyebut pameran pindah ke aula pukul 09.00. Gunakan pencarian bernomor yang sama untuk `Waktu:` dan `Tempat:`. Tulis dua bukti dan satu langkah untuk memastikan apakah jadwal memang berubah.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+Ganti teks di dalam petik pada `grep -n` untuk mencari masing-masing keterangan. Arsip menampilkan `6:Waktu: Jumat pukul 10.00` dan `7:Tempat: Perpustakaan`. Arsip dan pesan berbeda. Karena perubahan masih mungkin terjadi, cek pengumuman terbaru melalui kanal resmi sekolah yang sudah dikenal.
 
 </details>
 

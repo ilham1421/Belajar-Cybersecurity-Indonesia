@@ -2,7 +2,7 @@
 
 **Lab hari ini:** pilih jadwal yang disahkan guru. Uji apa yang berubah saat izin tulis pada salinanmu dicabut lalu dikembalikan.
 
-**Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab), terminal di `bahan-lab`, `diff`, `stat`, `chmod`, [jadwal draf](../bahan-lab/draf/jadwal.txt) dan [jadwal resmi](../bahan-lab/resmi/jadwal.txt).
+**Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab), terminal di `bahan-lab`, [jadwal draf](../bahan-lab/draf/jadwal.txt) dan [jadwal resmi](../bahan-lab/resmi/jadwal.txt). Pakai `diff` untuk membandingkan isi, `stat` untuk melihat izin, dan `chmod` untuk mengubah izin salinan.
 
 <details open name="sesi-06">
 <summary>Tahap 1-3 | Tutup bagian ini sebelum latihan ingatan</summary>
@@ -16,7 +16,7 @@ Di lemari sekolah ada dua lembar bertuliskan "Jadwal". Satu ada di map kelas, sa
 - **Windows** di laptop dan **Kali** di mesin virtual mengatur berkas masing-masing. Salinan di Home Kali terpisah dari bahan di CD.
 - **Nama berkas** bisa sama meskipun versi dan isinya berbeda.
 - **Jalur** (*path*) menunjukkan urutan folder menuju berkas. Di contoh ini, `>` berarti "lalu buka".
-- **Izin baca** untuk melihat isi, **izin tulis** untuk menyimpan perubahan.
+- **Izin baca** untuk melihat isi, **izin tulis** untuk menyimpan perubahan. **Pemilik berkas** adalah akun yang tercatat sebagai pemiliknya. Saat kamu membuat salinan baru di Home, biasanya akunmu yang menjadi pemilik.
 
 **Pindai cepat:** izin mana yang dibutuhkan untuk menyimpan perubahan?
 
@@ -107,7 +107,7 @@ Jalurnya `Nara > Dokumen > Kelompok > tugas.txt`. Nara boleh membaca. Ia tidak b
 
 ## 5. Lab praktik: jadwal mana yang siap dicetak?
 
-**Analisis:** guru hanya mengizinkan jadwal yang sudah disahkan untuk dicetak. Apakah nomor versi paling besar selalu cukup untuk memilihnya?
+**Analisis:** guru hanya mengizinkan jadwal yang sudah disahkan untuk dicetak. Apakah nomor versi paling besar cukup untuk memilihnya? Sebelum menguji izin, duga apakah kamu masih bisa membaca salinan jika izin tulisnya dicabut.
 
 **Praktik di Kali:** coba dulu dengan alat di atas. Gunakan `diff` untuk memeriksa versi, status, jam, ruang dan satu baris yang tetap sama. Buat berkas latihan baru di Home dari isi jadwal pilihanmu.
 
@@ -116,26 +116,51 @@ Pada **salinanmu saja**, amati izin pemilik dengan `stat`. Gunakan `chmod` untuk
 <details>
 <summary>Petunjuk | Membandingkan dan membaca tanda izin</summary>
 
-`diff -u` menampilkan perbedaan beserta baris di sekitarnya. Tanda `-` di awal baris isi merujuk ke versi pertama, `+` ke versi kedua. Perbedaan di sini memang disengaja.
-
 ```bash
 diff -u draf/jadwal.txt resmi/jadwal.txt
 ```
 
-Setelah memilih, buat salinan kerja. `stat -c '%A'` memperlihatkan tanda izin. Perhatikan tiga karakter setelah karakter pertama: `r` berarti baca, `w` berarti tulis, `-` berarti izin di posisi itu tidak diberikan.
+**Artinya:** `diff` membandingkan dua berkas tanpa mengubahnya. `-u` menampilkan perbedaan beserta baris di sekitarnya. Setelah judul berkas, baca tanda di awal setiap baris isi: `-` untuk versi pertama (`draf`), `+` untuk versi kedua (`resmi`), dan spasi untuk baris yang sama.
+
+Setelah memilih, buat salinan kerja dan lihat izin awalnya.
 
 ```bash
 lab=$(mktemp -d "$HOME/nara06-XXXXXX")
 cat resmi/jadwal.txt > "$lab/contoh.txt"
 stat -c '%A' "$lab/contoh.txt"
+```
+
+**Arti tiap baris:**
+
+1. `mktemp -d` membuat folder baru di `$HOME` (Home kamu). Enam `X` diganti karakter acak. `lab=$(...)` menyimpan alamatnya agar bisa dipakai lewat `$lab`.
+2. `cat` membaca jadwal resmi. `>` menulis isinya ke `contoh.txt` di folder baru. Hanya salinan ini yang akan kamu ubah izinnya.
+3. `stat` menampilkan informasi berkas. `-c` memilih format dan `'%A'` meminta jenis berkas beserta tanda izinnya.
+
+Lewati karakter pertama yang menunjukkan jenis berkas. Tiga karakter berikutnya adalah izin pemilik: `r` berarti baca, `w` berarti tulis, `x` berarti jalankan, dan `-` berarti izin di posisi itu tidak diberikan. **Jika tidak ada `w` pada izin pemilik, berhenti** dan periksa apakah itu salinan baru di Home.
+
+```bash
 chmod u-w "$lab/contoh.txt"
 stat -c '%A' "$lab/contoh.txt"
 cat "$lab/contoh.txt"
+```
+
+**Arti tiap baris:**
+
+1. `chmod` mengubah izin. Baca `u-w` dari kiri: untuk pemilik berkas (`u`), cabut (`-`) izin menulis (`w`). Jika berhasil, biasanya tidak ada tulisan di layar.
+2. `stat -c '%A'` menampilkan izin setelah perubahan. Bandingkan posisi `w` dengan tampilan awal.
+3. `cat` mencoba membaca isi `contoh.txt`. Perhatikan apakah teksnya masih tampil.
+
+Kembalikan izin tulis pada salinan yang sama.
+
+```bash
 chmod u+w "$lab/contoh.txt"
 stat -c '%A' "$lab/contoh.txt"
 ```
 
-`u` memilih pemilik berkas, `-w` mencabut izin tulis, `+w` mengembalikannya. Jika kamu tidak melihat `w` pada pemilik sejak awal, berhenti dan periksa apakah itu salinan baru di Home.
+**Arti tiap baris:**
+
+1. `chmod u+w` menambahkan (`+`) kembali izin tulis (`w`) untuk pemilik (`u`).
+2. `stat -c '%A'` menampilkan izin terakhir. Cocokkan tiga tanda izin pemilik dengan yang pertama kamu catat.
 
 </details>
 
@@ -146,11 +171,37 @@ stat -c '%A' "$lab/contoh.txt"
 Sebelum mengecek, tandai caramu memilih jadwal resmi: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika `chmod` tidak mencetak apa pun, lihat baris `stat` sesudahnya. Jika tanda `w` seolah tidak berubah, pastikan kamu membaca tiga karakter tepat setelah karakter pertama. Periksa juga bahwa semua perintah izin menunjuk ke `"$lab/contoh.txt"`. Jika lokasinya meragukan, berhenti. Jangan mengubah izin jadwal asli.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
+
+**Contoh hasil** tiga kali membaca izin salinan, dari awal sampai akhir:
+
+```text
+-rw-r--r--
+-r--r--r--
+-rw-r--r--
+```
+
+**Cara membaca:** tanda `-` paling kiri menandakan berkas biasa. Lihat tiga tanda setelahnya: `rw-`, lalu `r--`, lalu `rw-`. Izin baca `r` tetap ada ketika `w` hilang. Enam tanda terakhir untuk kelompok dan pengguna lain bisa berbeda di Kali milikmu.
 
 **Berhasil jika** hari Senin muncul di kedua berkas. Versi 3 masih menunggu persetujuan. `resmi/jadwal.txt` memuat versi 2 yang disahkan, pukul 08.00 di ruang B.
 
-Pada salinan biasa di Home, izin pemilik berubah dari `rw-` ke `r--`, lalu kembali `rw-`. Isi masih bisa dibaca di tengah percobaan. Mencabut izin menulis isi berkas tidak otomatis mencegah penghapusan atau penggantian berkas di folder yang bisa ditulis.
+Isi masih bisa dibaca di tengah percobaan. Mencabut izin menulis isi berkas tidak otomatis mencegah penghapusan atau penggantian berkas di folder yang bisa ditulis.
+
+</details>
+
+**Tantangan mandiri:** balik urutan dua nama berkas pada `diff -u`. Letakkan jadwal resmi lebih dulu. Catat tanda di depan kedua baris `Ruang:`. Apakah tanda itu menentukan jadwal mana yang disahkan?
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+`diff -u` membandingkan isi beserta baris di sekitarnya. Dengan urutan baru, `-Ruang: B` berasal dari berkas pertama dan `+Ruang: C` dari berkas kedua. Tanda berubah karena urutan pembanding berubah. Untuk memilih jadwal, lihat status pengesahan.
 
 </details>
 

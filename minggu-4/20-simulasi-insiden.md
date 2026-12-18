@@ -1,6 +1,6 @@
 # 20. Simulasi akhir: ada login yang tidak dikenal
 
-**Lab hari ini:** buat dua urutan waktu dari satu log rekaan, lalu tulis laporan insiden yang bisa dicocokkan dengan bukti.
+**Lab hari ini:** buat dua urutan waktu dari satu log (catatan kejadian) rekaan. Tulis laporan insiden yang bisa dicocokkan dengan bukti.
 
 **Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab) dan [riwayat rekaan](../bahan-lab/riwayat.csv), kasus B. Pilih alat dan urutan kerjamu sendiri. Coba tanpa petunjuk terlebih dahulu.
 
@@ -96,7 +96,7 @@ Jangan kirim kode atau memakai tautan dari pesan tersebut. Buka sendiri aplikasi
 
 ## 5. Lab praktik: login asing dan telepon mendadak
 
-**Analisis:** Nara tidak memulai login dan tidak mengenali perangkat baru. Pakai **kasus B** di [riwayat rekaan](../bahan-lab/riwayat.csv). Kapan kejadian berlangsung dan kapan Nara mengetahuinya? Jangan membuka akun atau menghubungi siapa pun.
+**Analisis:** Nara tidak memulai login dan tidak mengenali perangkat baru. Pakai **kasus B** di [riwayat rekaan](../bahan-lab/riwayat.csv). Duga apakah kejadian pertama juga yang pertama diketahui Nara. Bedakan jam kegiatan berlangsung (`Terjadi`) dari jam Nara mengetahui kegiatan itu (`Diketahui`). Jangan membuka akun atau menghubungi siapa pun.
 
 **Praktik mandiri di Kali:** buat dua urutan dari baris kasus B yang sama. Urutan pertama berdasarkan `Terjadi`, kedua berdasarkan `Diketahui`. Jangan mengubah log asli.
 
@@ -107,7 +107,7 @@ Jangan kirim kode atau memakai tautan dari pesan tersebut. Buka sendiri aplikasi
 <details>
 <summary>Petunjuk jika buntu | Gunakan kembali cara dari sesi 18</summary>
 
-Periksa judul kolom. Pertahankan semua kolom agar dua jam tetap berdampingan. Saring kasus B, lalu ubah hanya kolom yang menjadi dasar pengurutan.
+Jalankan dari `bahan-lab`. Pertahankan semua kolom agar dua jam tetap berdampingan. Semua waktu di log ini berada pada hari dan zona waktu yang sama.
 
 ```bash
 head -n 1 riwayat.csv
@@ -115,7 +115,11 @@ grep '^B,' riwayat.csv | sort -t, -k2,2
 grep '^B,' riwayat.csv | sort -t, -k3,3
 ```
 
-Jalankan dari `bahan-lab`. `-k2,2` mengurutkan menurut kolom kedua saja, `-k3,3` menurut kolom ketiga saja. Semua waktu di log ini berada pada hari dan zona waktu yang sama.
+**Arti tiap baris:**
+
+1. `head -n 1` menampilkan satu baris teratas `riwayat.csv`. Cocokkan nomor kolom dengan judul `Terjadi` dan `Diketahui`.
+2. `grep '^B,'` memilih baris yang dimulai (`^`) dengan `B,`, yaitu kasus B. `|` meneruskannya ke `sort` untuk diurutkan. `-t,` berarti pemisah kolomnya koma. `-k2,2` memakai kolom 2 saja, yaitu kapan kejadian **terjadi**.
+3. `grep` memilih kasus B yang sama. `sort -t, -k3,3` sekarang mengurutkan berdasarkan kolom 3 saja, yaitu kapan kejadian **diketahui**. Bandingkan kejadian paling atas dari kedua tampilan. Berkas asli tidak berubah.
 
 </details>
 
@@ -144,9 +148,33 @@ Laporan
 Sebelum mengecek, tandai keyakinanmu tentang urutan waktu dan tindakan dalam laporan: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika kedua urutan sama, cocokkan `-k2,2` dan `-k3,3` dengan judul kolom. Pastikan masing-masing dimulai dari kasus B dalam berkas asli. Jika jam terlihat seperti angka desimal, ingat bahwa `08.55` berarti pukul delapan lewat 55 menit. Hitung menit sampai 09.00 dulu, lalu tambahkan menit setelahnya.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** masing-masing tabel memuat empat baris. Urutan `Terjadi` dimulai dengan login 08.55, sedangkan `Diketahui` dimulai dengan permintaan 09.00. Nara baru mengetahui login itu pukul 09.03, **8 menit** setelah kejadian. Jika urutannya sama, cek kolom pengurutan. Laporan harus memisahkan fakta, tindakan selesai, dan bantuan yang diminta.
+**Contoh hasil** baris pertama jika diurutkan menurut `Terjadi`:
+
+```text
+B,08.55,09.03,Login perangkat baru,Berhasil
+```
+
+Urutan lengkap menurut `Diketahui`:
+
+```text
+B,09.00,09.00,Permintaan persetujuan masuk,Ditolak
+B,09.01,09.01,Panggilan meminta kode,Ditutup tanpa memberi kode
+B,08.55,09.03,Login perangkat baru,Berhasil
+B,09.05,09.05,Pemeriksaan akses,Akun masih bisa dibuka
+```
+
+**Cara membaca:** cari baris login yang sama di kedua hasil. Baris itu berpindah dari urutan pertama ke ketiga. Isi dua kolom waktunya tetap. Dari 08.55 ke 09.00 ada 5 menit, lalu 3 menit sampai 09.03.
+
+**Berhasil jika** tiap urutan memuat empat kejadian, selisih waktu login dan waktu diketahui adalah **8 menit**, dan laporan memisahkan fakta, tindakan selesai, serta bantuan yang diminta.
 
 **Keputusan berdasarkan waktu diketahui:**
 
@@ -164,6 +192,19 @@ Sebelum mengecek, tandai keyakinanmu tentang urutan waktu dan tindakan dalam lap
 Laporan menyebut apa yang tercatat tanpa menyatakan bahwa penelepon adalah orang yang masuk. Hubungan keduanya belum terbukti.
 
 Jika masih bingung membedakan permintaan dan hasil login, ulangi [verifikasi](../minggu-1/04-verifikasi-dan-passkey.md) atau [membaca catatan aktivitas](./18-catatan-aktivitas.md).
+
+</details>
+
+**Tantangan mandiri:** bayangkan sekarang baru pukul 09.02. Salin ke catatanmu hanya baris dengan waktu `Diketahui` paling lambat 09.02. Tulis satu kalimat laporan berdasarkan baris itu. Lalu baca baris 09.03 dan tulis satu kalimat pembaruan. Jangan menebak identitas penelepon.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+**09.02:** "Saya sudah menolak permintaan masuk yang tidak saya buat dan menutup telepon tanpa memberikan kode."
+
+**09.03:** "Saya baru melihat catatan bahwa login dari perangkat yang tidak saya kenali berhasil pukul 08.55."
+
+Kejadian 08.55 belum bisa dimasukkan ke laporan 09.02 berdasarkan bukti yang Nara miliki saat itu. Nara tetap boleh meminta bantuan segera setelah melihat permintaan yang tidak dikenali.
 
 </details>
 

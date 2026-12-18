@@ -1,6 +1,6 @@
 # 12. Kenapa situs masih ingat kamu?
 
-**Lab hari ini:** buat model dua layanan dan satu pilihan bahasa. Amati bagian yang berubah setiap kali pengguna keluar.
+**Lab hari ini:** tirukan status masuk dua layanan dan satu pilihan bahasa dengan tiga tulisan sementara di terminal. Amati bagian yang berubah setiap kali pengguna keluar.
 
 **Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab) dan tiga label rekaan: `Portal`, `Email`, `Bahasa`. Pilih alat lokal. Jangan membuka akun atau membaca cookie asli.
 
@@ -15,7 +15,7 @@ Di perpustakaan, Nara menunjukkan kartu anggota saat masuk. Setelah itu, ia bisa
 
 - **Sesi login** adalah masa ketika layanan masih mengenali pengguna yang sudah masuk.
 - **Cookie** adalah catatan kecil yang bisa disimpan browser untuk suatu situs.
-- **Tab** menampilkan halaman. **Kunci layar** membatasi penggunaan perangkat. **Keluar** adalah tindakan pada akun di layanan.
+- **Tab** adalah tempat membuka satu halaman di jendela browser. **Kunci layar** membatasi penggunaan perangkat. **Keluar** adalah tindakan pada akun di layanan.
 
 **Pindai cepat:** apa nama catatan kecil yang disimpan browser untuk suatu situs?
 
@@ -116,20 +116,43 @@ C. Yang berubah: ... | Cukup/belum, karena ...
 <details>
 <summary>Petunjuk | Gunakan tiga label di memori terminal</summary>
 
-Gunakan satu jendela terminal. `nama=isi` menyimpan teks sementara, tanpa spasi di sekitar `=`. `$nama` membaca isinya. `printf` menampilkan nilai berurutan di posisi `%s`.
+Gunakan satu jendela terminal. Bayangkan ada tiga kotak berlabel. Kotak ini disebut **variabel**. `nama=isi` menaruh tulisan di kotak, sedangkan `$nama` membaca tulisan itu. Jangan beri spasi di sekitar `=`. Ini hanya simulasi di terminal, tidak terhubung ke akun nyata.
 
 ```bash
 portal=Masuk
 surat=Masuk
 bahasa=Indonesia
 printf 'Portal: %s | Email: %s | Bahasa: %s\n' "$portal" "$surat" "$bahasa"
+```
+
+**Arti tiap baris:**
+
+1. `portal=Masuk` menyimpan kata `Masuk` di kotak bernama `portal`.
+2. `surat=Masuk` memberi status awal pada kotak `surat`, yang mewakili email.
+3. `bahasa=Indonesia` menyimpan pilihan bahasa. Ketiga baris ini biasanya tidak menampilkan apa pun.
+4. `printf` menampilkan satu kalimat. Tiga tempat kosong `%s` diisi berurutan oleh `"$portal"`, `"$surat"` dan `"$bahasa"`. Di dalam petik, `|` hanya garis pemisah yang ikut tampil. `\n` memulai baris baru.
+
+Catat jumlah layanan berstatus `Masuk` sebelum mengubah kotak pertama.
+
+```bash
 portal=Keluar
 printf 'Portal: %s | Email: %s | Bahasa: %s\n' "$portal" "$surat" "$bahasa"
+```
+
+**Arti tiap baris:**
+
+1. `portal=Keluar` mengganti isi kotak `portal` saja.
+2. `printf` membaca ulang ketiga kotak. Bandingkan tampilan sekarang dengan catatan awal, lalu hitung lagi layanan yang masih masuk.
+
+```bash
 surat=Keluar
 printf 'Portal: %s | Email: %s | Bahasa: %s\n' "$portal" "$surat" "$bahasa"
 ```
 
-Berhenti setelah setiap `printf`. Catat berapa layanan yang masih masuk. Ini hanya papan catatan di terminal, tidak berhubungan dengan akun nyata.
+**Arti tiap baris:**
+
+1. `surat=Keluar` mengganti status email di kotak `surat`.
+2. `printf` menampilkan ketiga nilai terakhir. Catat jumlah layanan yang masih masuk dan bahasa yang terlihat.
 
 </details>
 
@@ -140,13 +163,39 @@ Berhenti setelah setiap `printf`. Catat berapa layanan yang masih masuk. Ini han
 Sebelum mengecek, tandai keputusanmu tentang kapan komputer bisa diserahkan: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika salah satu nilai kosong, periksa ejaan nama variabel dan pastikan kamu masih di jendela terminal yang sama. Jika muncul `command not found` saat mengisi kotak, cek spasi di sekitar `=`. Mulai lagi dari tiga label awal jika membuka terminal baru.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** hitunganmu `2`, `1`, `0` dan bahasa tetap Indonesia. Bahasa yang masih tersimpan tidak membuktikan pengguna masih masuk. Model ini memakai dua layanan terpisah. Di layanan sungguhan, periksa status keluar masing-masing.
+**Contoh hasil** tiga kali menjalankan `printf`:
+
+```text
+Portal: Masuk | Email: Masuk | Bahasa: Indonesia
+Portal: Keluar | Email: Masuk | Bahasa: Indonesia
+Portal: Keluar | Email: Keluar | Bahasa: Indonesia
+```
+
+**Cara membaca:** satu baris adalah keadaan pada satu waktu. Bandingkan kolom yang sama dari atas ke bawah. Hitung hanya portal dan email sebagai layanan. Bahasa adalah pilihan tampilan.
+
+**Berhasil jika** hitunganmu `2`, `1`, `0` dan bahasa tetap Indonesia. Pilihan bahasa yang masih tersimpan tidak membuktikan pengguna masih masuk. Model ini memakai dua layanan terpisah. Di layanan sungguhan, periksa status keluar masing-masing.
 
 **Kreasi:** salah satu pengingat adalah **Keluar, Periksa, Tutup**. Kata lain boleh jika membantu pengguna mengingat tindakan yang benar.
 
 **Praktik:** pilih Keluar di portal dan email. Pastikan keduanya menunjukkan status keluar, lalu tutup jendela browser. Jika ada masalah, tetap dampingi komputer dan minta bantuan petugas sebelum menyerahkannya. Jangan bagikan sandi atau menyimpannya di komputer bersama.
+
+</details>
+
+**Tantangan mandiri:** kembalikan tiga label ke keadaan awal. Kali ini Nara hanya mengganti bahasa menjadi Inggris. Ubah satu kotak, tampilkan ketiganya lagi, lalu tentukan apakah komputer sudah bisa diserahkan.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+`bahasa=Inggris` mengisi ulang variabel bahasa saja. Perintah `printf` yang sama akan menampilkan `Portal: Masuk | Email: Masuk | Bahasa: Inggris`. Kedua layanan dalam simulasi masih terbuka. Ubah dua status menjadi `Keluar` dan periksa lagi sebelum menyelesaikan simulasi.
 
 </details>
 

@@ -1,8 +1,8 @@
 # 09. IP, DNS, dan router
 
-**Lab hari ini:** ikuti perjalanan satu permintaan dari laptop Nara. Bedakan alamat DNS dari alamat tujuan dan temukan dua cara pengiriman data.
+**Lab hari ini:** ikuti perjalanan satu permintaan dari laptop Nara. Cari tahu siapa yang memberi tahu laptop alamat portal dan ke mana laptop terhubung setelah itu.
 
-**Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab), terminal, Wireshark, [inventaris jaringan](../bahan-lab/jaringan.csv) dan [rekaman kelas.pcapng](../bahan-lab/kelas.pcapng). Semua paket dibuat untuk latihan.
+**Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab), terminal, Wireshark (pembaca rekaman jaringan), [daftar perangkat](../bahan-lab/jaringan.csv) dan [rekaman kelas.pcapng](../bahan-lab/kelas.pcapng). Semua data dibuat untuk latihan.
 
 <details open name="sesi-09">
 <summary>Tahap 1-3 | Tutup bagian ini sebelum latihan ingatan</summary>
@@ -13,10 +13,10 @@ Nara memilih "Guru Kelas" di daftar kontak. HP menemukan nomornya, lalu panggila
 
 ## 2. Inti perjalanan data
 
-- **Domain** adalah nama situs. **Alamat IP** adalah alamat yang dipakai jaringan untuk mengirim data.
-- **DNS** membantu menemukan alamat IP berdasarkan nama domain.
+- **Domain** adalah nama seperti `kelas.example`. **Alamat IP** (*Internet Protocol*) adalah alamat yang dipakai jaringan untuk mengirim data.
+- **DNS** (*Domain Name System*) membantu menemukan alamat IP berdasarkan nama domain.
 - **Wi-Fi** menghubungkan HP ke jaringan di sekitar. **Router** meneruskan data antarjaringan.
-- **Browser** meminta halaman, lalu **server** tujuan mengirim balasan.
+- **Client** adalah pihak yang meminta, misalnya browser di laptop. **Server** adalah komputer atau layanan yang menerima permintaan dan memberi jawaban.
 
 **Pindai cepat:** cari perangkat yang meneruskan data antarjaringan.
 
@@ -122,10 +122,25 @@ Kalau kamu menaruh DNS sebagai pengirim jadwal, coba kembali ke contoh telepon: 
 
 **Analisis:** laptop Nara ingin membuka `kelas.example`. Prediksi apakah alamat mesin yang menjawab pertanyaan DNS selalu sama dengan alamat portal. `Gerbang` di tabel adalah alamat router yang dipakai untuk menuju jaringan lain.
 
-**Praktik di Kali:** Wireshark di sini seperti pemutar ulang perjalanan data. Gunakan hanya berkas yang disediakan. Tidak perlu memilih antarmuka, memulai perekaman, atau membuka situs.
+**Praktik di Kali:** satu **paket** di sini berarti satu kiriman data, berbeda dari paket aplikasi di sesi 07. **Protokol** adalah aturan bertukar data. UDP bisa langsung mengirim pesan. TCP membuka koneksi lebih dulu. Gunakan hanya rekaman yang disediakan. Jangan memulai perekaman atau membuka situs.
+
+<details>
+<summary>Pertama kali membuka Wireshark</summary>
+
+Cari **Wireshark** di menu aplikasi Kali. Di layar awal, abaikan daftar sambungan jaringan. Pilih **File > Open**, lalu buka `kelas.pcapng` dari salinan lokal. Kalau rekaman sudah terbuka, kenali tiga bagian ini. Letaknya bisa berbeda sesuai pengaturan.
+
+| Bagian | Yang kamu lakukan |
+| --- | --- |
+| **Packet List** (daftar paket) | Klik satu baris. `No.` adalah nomor urut, `Source` pengirim, `Destination` tujuan, `Protocol` aturan yang dikenali, dan `Info` ringkasan isi. |
+| **Packet Details** (rincian) | Setelah memilih baris, klik segitiga di samping nama protokol untuk membuka isinya. Rincian ikut berubah saat kamu pindah baris. |
+| **Packet Bytes** (isi mentah) | Deretan angka dan huruf mewakili data yang sama. Lewati bagian ini untuk latihan sekarang. |
+
+Kotak **Display Filter** di atas daftar menyaring apa yang terlihat. Biarkan kosong. Catat nomor baris yang kamu baca supaya bisa kembali ke bukti yang sama.
+
+</details>
 
 1. Di `bahan-lab`, cari baris `Laptop` dan `HP` menggunakan `grep`. Catat kolom yang berbeda dan fungsi dua alamat yang sama.
-2. Cari **Wireshark** di menu Kali. Pilih **File > Open** dan buka `kelas.pcapng` dari folder bahan. Pastikan ada **7 baris**. Jika aplikasi belum ada, kirim `09.5 | Wireshark belum ada`. Tidak perlu memasangnya juga di Windows.
+2. Di **Wireshark**, buka `kelas.pcapng` lewat **File > Open**. Pastikan ada **7 baris**. Jika aplikasi belum ada, kirim `09.5 | Wireshark belum ada`. Tidak perlu memasangnya juga di Windows.
 3. Pada dua baris DNS, cocokkan **Source** (pengirim) dan **Destination** (tujuan) dengan tabel. Baca alamat jawaban di kolom **Info** pada baris balasan. Bandingkan dengan tujuan baris berikutnya.
 4. Klik baris pertama dan ketiga secara bergantian. Di panel rincian, temukan nama aturan pengiriman di bawah IP. Mana yang langsung membawa pertanyaan? Mana yang mengawali koneksi dengan tiga pesan? Simpan dua baris terakhir untuk sesi 11.
 
@@ -137,6 +152,14 @@ head -n 1 jaringan.csv
 grep '^Laptop,' jaringan.csv
 grep '^HP,' jaringan.csv
 ```
+
+**Arti tiap baris:**
+
+1. `head -n 1` menampilkan satu baris paling atas dari `jaringan.csv`. Baca urutan judul kolom sebelum mencocokkan alamat.
+2. `grep` mencari baris yang cocok. Pada `'^Laptop,'`, `^` berarti awal baris dan koma menandai akhir kolom pertama. Jadi yang terlihat hanya catatan `Laptop`.
+3. `grep '^HP,'` memilih catatan `HP` dengan cara yang sama. Bandingkan kolom `AlamatIP`, `Gerbang`, dan `DNS` dengan hasil sebelumnya.
+
+Ketiga perintah hanya membaca tabel latihan di laptopmu. Tidak ada perangkat jaringan yang dihubungi.
 
 Urutkan tabel Wireshark berdasarkan **No.** dari kecil ke besar dan kosongkan penyaring tampilan. Setiap baris adalah satu paket. `query` berarti pertanyaan, `response` berarti jawaban. Jika kolom terpotong, buka rincian **Domain Name System > Answers** di baris balasan.
 
@@ -151,13 +174,40 @@ Kolom **Protocol** bisa menampilkan nama isi pesan. Di rincian, cari **User Data
 Sebelum mengecek, tandai kesimpulanmu tentang server sekolah: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika jumlah atau urutan baris berbeda, cek nama berkas, kosongkan **Display Filter** dan urutkan `No.` dari kecil ke besar. Jika kolom `Protocol` hanya menyebut DNS, klik baris itu dan lihat daftar protokol di **Packet Details**. Satu paket bisa mengikuti beberapa aturan sekaligus.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
+
+**Contoh hasil** dari Wireshark, diringkas ke empat kolom:
+
+```text
+No.  Source        Destination   Info (ringkas)
+1    192.0.2.12    203.0.113.7   Pertanyaan DNS
+2    203.0.113.7   192.0.2.12    Jawaban: 203.0.113.80
+3    192.0.2.12    203.0.113.80  Awal koneksi TCP
+```
+
+**Cara membaca:** pada baris 2, `Source` memberi tahu siapa yang menjawab. Alamat di dalam `Info` adalah jawaban yang dikirim. Cocokkan alamat kedua itu dengan `Destination` baris 3.
 
 **Berhasil jika** kamu bisa menunjuk bukti berikut dari tabel dan rekaman.
 
 - Laptop `192.0.2.12` dan HP `192.0.2.10` berbeda IP, tetapi gerbang `192.0.2.1` dan DNS `203.0.113.7` sama.
-- Baris 1-2: laptop bertanya dan DNS menjawab lewat UDP. Di balasan, `203.0.113.7` adalah pengirim. Alamat **di dalam jawaban** untuk `kelas.example` adalah `203.0.113.80`.
-- Baris 3-5: laptop mulai terhubung ke `203.0.113.80` lewat TCP. Tiga pesan pembukanya ditandai `SYN`, `SYN, ACK`, lalu `ACK`. Kita belum melihat isi jadwal atau bukti halaman berhasil tampil.
+- Baris 1-2: laptop bertanya dan DNS menjawab lewat UDP, tanpa pembukaan koneksi.
+- Baris 3-5: laptop mulai terhubung ke `203.0.113.80` lewat TCP. Baca `SYN`, `SYN, ACK`, lalu `ACK` sebagai "mulai", "siap dan saya terima", lalu "saya terima". Kita belum melihat isi jadwal atau bukti halaman berhasil tampil.
+
+</details>
+
+**Tantangan mandiri:** bayangkan IP sebagai alamat gedung dan **port** sebagai nomor loket yang membantu mengarahkan data ke aplikasi yang tepat. Di rekaman yang sama, buka rincian **User Datagram Protocol** pada baris 1 dan 2. Catat **Source Port** (asal) dan **Destination Port** (tujuan). Apa yang berubah saat balasan dikirim?
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+Pada pertanyaan, port asal `50000` dan tujuan `53`. Pada balasan, asal `53` dan tujuan `50000`. Keduanya bertukar peran, seperti alamat pengirim dan penerima. Ini hasil dua paket rekaan tersebut, bukan pengaturan yang perlu kamu ubah di laptop.
 
 </details>
 

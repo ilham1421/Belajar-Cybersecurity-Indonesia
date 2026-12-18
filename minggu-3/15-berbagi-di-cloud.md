@@ -15,7 +15,7 @@ Bayangkan menyewa loker. Penyedia merawat tempat dan kuncinya. Kamu menentukan s
 
 - **Cloud** menyediakan layanan melalui jaringan. Misalnya, lewat Google Drive, Nara dan teman-temannya bisa mengerjakan dokumen yang sama dari HP dan laptop.
 - **Cakupan akses** menentukan siapa yang boleh membuka dokumen.
-- **Peran** menentukan apa yang boleh dilakukan setelah dokumen terbuka.
+- **Peran** menentukan apa yang boleh dilakukan setelah dokumen terbuka. Pelihat hanya membaca, pengomentar bisa memberi catatan, dan editor bisa mengubah isi.
 - **Tanggung jawab bersama:** penyedia menjaga sistemnya, sedangkan pengguna menjaga akun dan mengatur izin berbagi.
 
 **Pindai cepat:** istilah mana yang menentukan tindakan setelah dokumen terbuka?
@@ -110,14 +110,14 @@ Tentukan izin yang cukup untuk setiap orang di tabel. Pilih siapa yang boleh men
 
 ## 5. Lab praktik: pameran hasil kelompok
 
-**Analisis:** sekolah ingin memberi pengunjung akses baca sampai Jumat. Buka [catatan panitia](../bahan-lab/pameran.txt). Tandai bagian yang tetap bisa dibaca orang luar jika seluruh berkas dibagikan sebagai pelihat.
+**Analisis:** sekolah ingin memberi pengunjung akses baca sampai Jumat. Buka [catatan panitia](../bahan-lab/pameran.txt). Duga apa yang akan terlihat jika seluruh berkas dibagikan sebagai pelihat. Catat bagian internal (khusus panitia) yang harus tetap tertutup.
 
 **Praktik di Kali:** buat berkas baru untuk pengunjung di Home. Masukkan hanya lima baris dari `Kegiatan` sampai `Biaya`. Buka kembali dan periksa tiga penanda internal: `SISWA-`, `KONTAK-` dan `Catatan internal`. Lalu baca semua baris dari sudut pandang pengunjung. Tidak perlu mengunggah apa pun.
 
 <details>
 <summary>Petunjuk | Pilih bagian publik lalu cari penanda internal</summary>
 
-Di terminal dari `bahan-lab`, `sed -n` dengan `p` mencetak hanya rentang antara dua penanda, termasuk kedua baris batas. `grep -Ec` menghitung baris yang cocok dengan salah satu pola yang dipisahkan `|`.
+Mulai di terminal dari `bahan-lab`. Gunakan folder kerja baru agar hasilnya tidak menimpa berkas lama.
 
 ```bash
 lab=$(mktemp -d "$HOME/nara15-XXXXXX")
@@ -125,6 +125,13 @@ sed -n '/^Kegiatan:/,/^Biaya:/p' pameran.txt > "$lab/pengunjung.txt"
 cat "$lab/pengunjung.txt"
 grep -Ec 'SISWA-|KONTAK-|Catatan internal' "$lab/pengunjung.txt"
 ```
+
+**Arti tiap baris:**
+
+1. `mktemp -d` membuat folder baru di `$HOME` dengan enam karakter acak pengganti `XXXXXX`. `lab=$(...)` menyimpan alamatnya agar bisa dipakai lewat `$lab`.
+2. `sed -n` membaca `pameran.txt` tanpa otomatis menampilkan semua baris. Dua pola yang dipisahkan koma menentukan rentang dari `Kegiatan:` sampai `Biaya:`. Tanda `^` berarti awal baris. Huruf `p` mengeluarkan rentang itu, termasuk kedua batasnya. `>` menyimpannya ke `pengunjung.txt`.
+3. `cat` menampilkan seluruh berkas pengunjung. Periksa jumlah baris serta baris pertama dan terakhir.
+4. `grep -Ec` mencari penanda internal. `-E` membuat `|` di dalam pola berarti "atau". `-c` menampilkan jumlah baris yang cocok, bukan jumlah kata. Satu baris dengan dua penanda tetap dihitung sekali.
 
 Jika `grep` mencetak `0`, tidak ada penanda yang cocok. Itu tidak menjamin isi lengkap atau bebas data pribadi. Pastikan berkas tidak kosong dan baca isinya.
 
@@ -137,11 +144,40 @@ Jika `grep` mencetak `0`, tidak ada penanda yang cocok. Itu tidak menjamin isi l
 Sebelum mengecek, tandai pilihanmu tentang dokumen dan izin pengunjung: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika `cat` tidak menampilkan teks, jangan menganggap hasil `0` sebagai tanda dokumen siap dibagikan. Periksa ejaan `Kegiatan:` dan `Biaya:` beserta tanda titik dua. Jika catatan panitia ikut terbawa, simpan perbaikan di salinan baru dan periksa lagi batas akhirnya.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** berkas pengunjung memuat kegiatan, kode, waktu, tempat, dan biaya tanpa identitas atau catatan panitia. Tidak ada baris yang cocok dengan ketiga penanda tadi. Kalau ada yang tertinggal, perbaiki berkas pengunjung, bukan sumbernya. Membuat berkas lokal belum mengubah izin di cloud.
+**Contoh hasil** ketika isi berkas dibaca, lalu penandanya dihitung:
+
+```text
+Kegiatan: Pameran Karya Kelas
+Kode kegiatan: PK-07
+Waktu: Jumat pukul 10.00
+Tempat: Perpustakaan
+Biaya: gratis
+0
+```
+
+**Cara membaca:** lima baris pertama berasal dari `cat`. Angka `0` adalah hasil `grep` yang terpisah. Angka itu tidak ikut tertulis di dokumen pengunjung.
+
+**Berhasil jika** seluruh keterangan publik ada tanpa identitas atau catatan panitia. Membuat berkas lokal belum mengubah izin di cloud.
 
 **Praktik:** batasi naskah asli untuk kelompok. Turunkan peran Bayu dan Sari menjadi pelihat seperti Dita. Beri pengunjung akses baca hanya ke dokumen pameran. Setelah Jumat, Nara mencabut akses pengunjung. Penyedia menjaga layanan penyimpanan tetap berjalan, sedangkan Nara yang tahu kapan pameran selesai.
+
+</details>
+
+**Tantangan mandiri:** papan penunjuk di pintu hanya perlu waktu dan tempat. Dari `pengunjung.txt`, tampilkan dua baris itu di layar tanpa mengubah berkas. Periksa lagi apakah dokumen pengunjung masih berisi lima baris.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+`sed -n '/^Waktu:/,/^Tempat:/p' "$lab/pengunjung.txt"` hanya menampilkan (`-n` dan `p`) rentang dari baris berawalan `Waktu:` sampai baris berawalan `Tempat:`. Hasilnya Jumat pukul 10.00 di Perpustakaan. Tidak ada perubahan yang disimpan. Baca ulang dengan `cat` untuk melihat kelima baris.
 
 </details>
 

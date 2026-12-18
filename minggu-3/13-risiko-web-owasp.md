@@ -1,6 +1,6 @@
 # 13. Tiga cerita tentang keamanan web
 
-**Lab hari ini:** hasilkan rekap yang hanya memuat jumlah saran, tanpa membagikan isi atau identitas murid.
+**Lab hari ini:** buat rekap (ringkasan) yang hanya memuat jumlah saran, tanpa membagikan isi atau identitas murid.
 
 **Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab) dan [tabel kelas](../bahan-lab/kelas.csv). Pilih cara menghitung tanpa menampilkan isi saran di hasil akhir.
 
@@ -13,7 +13,7 @@ Petugas menerima formulir dari murid. Ia harus memastikan siapa yang berhak meng
 
 ## 2. Inti keamanan aplikasi web
 
-- **OWASP Top 10:2025** mengelompokkan risiko aplikasi web. Kali ini kita memakai dua kelompok.
+- **OWASP** adalah organisasi yang menerbitkan panduan keamanan aplikasi. Panduan **Top 10:2025** mengelompokkan risiko aplikasi web dengan label seperti A01. Kali ini kita memakai dua kelompok.
 - **A01, kesalahan hak akses:** aplikasi tidak membatasi tindakan sesuai izin pengguna.
 - **A05, injection:** masukan yang seharusnya berupa data dianggap sebagai instruksi.
 - **Basis data** menyimpan informasi. **Browser** menampilkan halaman dan bisa menjalankan instruksi program yang disebut skrip.
@@ -34,8 +34,6 @@ Kedua isian berasal dari papan ketik. Apa persamaan tujuan perlindungannya? Buat
 **Hasil pindai:** A01.
 
 Keduanya harus tetap menjadi data. Lihat pekerjaan berikutnya: nama diproses saat penyimpanan di basis data, sedangkan komentar ditampilkan di browser pembaca. Teks yang sama bisa melewati kedua tahap. Setiap tahap membutuhkan perlindungan sesuai tujuannya.
-
-**OWASP** adalah organisasi yang menerbitkan panduan keamanan aplikasi. Nomor seperti A01 adalah label kelompok risiko.
 
 | Kelompok | Pertanyaan untuk memahami masalahnya |
 | --- | --- |
@@ -112,7 +110,7 @@ Jika kamu hanya menulis A05 untuk nomor 2 dan 3, kelompoknya sudah benar. Lengka
 <details>
 <summary>Petunjuk | Hitung tanpa mencetak isi kotak saran</summary>
 
-Di terminal dari `bahan-lab`, tampilkan hanya judul. `tail -n +2` membaca mulai baris kedua. `wc -l` menghitung baris yang diakhiri baris baru. Semua baris di tabel ini memilikinya.
+Di terminal dari `bahan-lab`, jalankan setiap baris utuh. Dengan begitu, yang terlihat di layar hanya judul kolom dan hasil hitungan.
 
 ```bash
 head -n 1 kelas.csv
@@ -120,7 +118,13 @@ tail -n +2 kelas.csv | wc -l
 tail -n +2 kelas.csv | cut -d, -f4 | grep -c '[^[:space:]]'
 ```
 
-`cut` memilih kolom keempat. `grep -c` menghitung baris yang cocok. Pola ini mensyaratkan setidaknya satu karakter selain spasi atau karakter kosong lainnya.
+**Arti tiap baris:**
+
+1. `head -n 1` menampilkan satu baris pertama `kelas.csv`. Cari nomor kolom `Saran` dari kiri.
+2. `tail -n +2` membaca **mulai baris kedua** sampai akhir. Tanda `+` membuat judul terlewati. `|` meneruskan hasil ke `wc -l` (huruf L kecil), yang menghitung tanda akhir baris. Di tabel ini setiap baris murid punya satu tanda itu.
+3. `tail -n +2` melewati judul lagi. `cut -d, -f4` memakai koma sebagai pemisah dan mengambil kolom 4. `grep -c` menghitung baris yang cocok tanpa mencetak isinya.
+
+Baca pola `'[^[:space:]]'` sebagai "ada sedikitnya satu karakter selain spasi, tab, atau karakter kosong sejenis". Di dalam kurung siku ini, `^` berarti **selain**. Jadi isian kosong atau berisi spasi saja tidak terhitung.
 
 </details>
 
@@ -131,11 +135,37 @@ tail -n +2 kelas.csv | cut -d, -f4 | grep -c '[^[:space:]]'
 Sebelum mengecek, tandai alasanmu membedakan izin dan cara mengolah saran: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika judul ikut terhitung, periksa tanda `+` pada `tail -n +2`. Jika semua murid terhitung sebagai pemberi saran, pastikan `cut` memilih kolom `Saran` sebelum dihitung. Jika isi saran malah tercetak, jangan salin hasil itu ke rekap. Periksa opsi `-c` pada `grep`.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** kamu mendapat empat baris dan tiga saran. Satu baris tidak berisi saran. Contoh rekap: "Saran masuk: 3." Menghasilkan rekap terbatas melatih prinsip izin minimum (A01), tetapi tidak mengatur izin berkas sumber atau menguji keamanan situs.
+**Contoh hasil** dari tiga perintah:
+
+```text
+Murid,Nilai,Diterima,Saran
+4
+3
+```
+
+**Cara membaca:** judul menunjukkan `Saran` di kolom keempat. Angka `4` menghitung semua baris murid. Angka `3` menghitung baris dengan saran yang terisi. Selisih satu berarti ada satu baris tanpa saran.
+
+**Berhasil jika** kamu bisa menulis "Saran masuk: 3" tanpa nama, nilai atau isi saran. Rekap terbatas melatih prinsip izin minimum (A01), tetapi tidak mengatur izin berkas sumber atau menguji keamanan situs.
 
 **Praktik:** server memeriksa peran sebelum memberikan isi atau hanya jumlah. Aplikasi memisahkan isi saran dari perintah penyimpanan. Halaman guru menampilkan saran sebagai teks biasa, bukan instruksi untuk browser.
+
+</details>
+
+**Tantangan mandiri:** guru hanya ingin menghitung saran dari murid yang **sudah** menerima rapor. Ganti langkah melewati judul dengan penyaringan status `Ya`. Pertahankan pemilihan kolom saran dan hitungan isian yang tidak kosong. Tampilkan angka saja.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+`grep ',Ya,' kelas.csv | cut -d, -f4 | grep -c '[^[:space:]]'` menghasilkan `1`. `grep` pertama memilih baris berstatus `Ya`. Setiap `|` meneruskan hasil. `cut` mengambil kolom keempat yang dipisahkan koma, lalu `grep -c` menghitung isian yang mengandung karakter selain spasi atau sejenisnya. Ada dua penerima, tetapi hanya satu saran terisi di kelompok itu.
 
 </details>
 

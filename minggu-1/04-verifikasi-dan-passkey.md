@@ -2,7 +2,7 @@
 
 **Lab hari ini:** cari bukti apakah Nara sudah bisa menyerahkan HP lama tanpa kehilangan akses sekolah.
 
-**Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab), terminal di `bahan-lab` dan [catatan verifikasi rekaan](../bahan-lab/verifikasi.csv). Tidak perlu HP, akun, PIN, atau kode.
+**Alat dan bahan:** [Kali di VirtualBox](../README.md#siapkan-lab), terminal di `bahan-lab` dan [catatan verifikasi rekaan](../bahan-lab/verifikasi.csv). Tidak perlu HP, akun, atau kode asli.
 
 <details open name="sesi-04">
 <summary>Tahap 1-3 | Tutup bagian ini sebelum latihan ingatan</summary>
@@ -13,10 +13,10 @@ Saat mengambil paket, menyebut nama saja kadang belum cukup. Petugas juga memint
 
 ## 2. Inti verifikasi
 
-- **Faktor** berarti jenis bukti: sesuatu yang kamu tahu, pegang, atau ciri dirimu.
-- **2FA** memakai dua faktor. **MFA** adalah istilah untuk dua atau lebih faktor.
-- **OTP** adalah kode sekali pakai. Jangan membacakannya kepada orang lain atau menyetujui permintaan masuk yang tidak kamu mulai.
-- **Passkey** adalah kunci sandi untuk layanan tertentu. Kamu bisa membukanya dengan PIN atau sidik jari di perangkatmu.
+- **Verifikasi** berarti memeriksa bukti. Saat masuk ke akun, **faktor** adalah jenis bukti: sesuatu yang kamu tahu, pegang, atau ciri dirimu.
+- **2FA** (*two-factor authentication*) memakai dua faktor. **MFA** (*multi-factor authentication*) memakai dua faktor atau lebih.
+- **OTP** (*one-time password*) adalah kode sekali pakai. Jangan membacakannya kepada orang lain atau menyetujui permintaan masuk yang tidak kamu mulai.
+- **Passkey** adalah kunci digital untuk masuk ke layanan tertentu. Kamu bisa menggunakannya dengan membuka kunci perangkat lewat PIN (kode pribadi) atau sidik jari.
 
 **Pindai cepat:** cari singkatan untuk kode yang hanya bisa dipakai sekali.
 
@@ -106,13 +106,21 @@ Nara mulai login sendiri di laptop. HP meminta persetujuan, tetapi nama layanan 
 
 **Praktik di Kali:** lihat nama kolom, lalu ambil baris sekolah saja. Terakhir lihat semua catatan perangkat baru. Jangan menggabungkan bukti dari layanan berbeda.
 
+Di tabel **CSV** ini, setiap baris setelah judul adalah satu catatan. Koma memisahkan isi kolom. Misalnya, `Layanan,Perangkat` berarti baca nama layanan di kiri koma dan perangkat di kanannya.
+
 ```bash
 head -n 1 verifikasi.csv
 grep '^Sekolah,' verifikasi.csv
 grep ',Baru,' verifikasi.csv
 ```
 
-`head -n 1` membaca baris pertama. `^Sekolah,` mencari nama layanan di awal baris. Koma di kedua sisi `Baru` membatasi pencarian pada satu nilai. `Teruji` di tabel ini berarti Nara sudah berhasil memakai metode itu pada layanan dan perangkat yang tercatat.
+**Arti tiap baris:**
+
+1. `head` membaca dari atas. `-n 1` membatasi tampilan ke satu baris pertama `verifikasi.csv`, yaitu judul kolom.
+2. `grep` menampilkan baris yang cocok. Dalam `'^Sekolah,'`, `^` berarti awal baris dan koma menandai akhir kolom pertama. Dengan begitu, `SekolahLain` tidak ikut terpilih.
+3. `grep ',Baru,'` mencari nilai `Baru` di antara dua koma. Kali ini yang dipilih adalah perangkat baru dari semua layanan. Lihat lagi kolom `Layanan` sebelum menyimpulkan.
+
+`Teruji` di tabel ini berarti Nara sudah berhasil memakai metode itu pada layanan dan perangkat yang tercatat.
 
 Temukan satu baris yang membuktikan keberhasilan di HP baru. Bandingkan nama layanannya dengan layanan yang ingin dipertahankan.
 
@@ -123,11 +131,37 @@ Temukan satu baris yang membuktikan keberhasilan di HP baru. Bandingkan nama lay
 Sebelum mengecek, tandai keputusanmu tentang kapan HP lama boleh diserahkan: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika hasil pencarian sekolah masih memuat HP lama, itu wajar. Baris kedua perintah menyaring layanan saja. Pencarian `',Baru,'` membaca ulang seluruh berkas, bukan menyaring hasil sebelumnya. Cocokkan dua kolom pertama pada tiap baris.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** kamu menemukan passkey **email** sudah teruji di perangkat baru. Untuk **sekolah**, aplikasi verifikasi belum diuji dan passkey baru ditawarkan. Keberhasilan pada HP lama atau layanan lain belum membuktikan akses sekolah dari HP baru.
+**Contoh hasil** pencarian perangkat baru:
+
+```text
+Sekolah,Baru,Aplikasi verifikasi,Belum diuji
+Sekolah,Baru,Passkey,Ditawarkan
+Email,Baru,Passkey,Teruji
+```
+
+**Cara membaca:** dari kiri ke kanan, baca layanan, perangkat, cara masuk, lalu status. `Ditawarkan` berarti pilihannya ada. `Belum diuji` berarti belum ada hasil percobaan. Hanya `Teruji` yang mencatat keberhasilan.
+
+**Berhasil jika** kamu menemukan bukti untuk email di HP baru dan bisa menjelaskan mengapa bukti itu belum cukup untuk menyerahkan HP lama.
 
 **Praktik:** "Saya tidak memberikan kode melalui telepon. Saya akan menghubungi sekolah sendiri." Akhiri panggilan. Ikuti prosedur resmi dan pastikan Nara sendiri bisa masuk serta menyelesaikan verifikasi di perangkat baru sebelum melepaskan yang lama.
+
+</details>
+
+**Tantangan mandiri:** baterai HP baru habis. Tampilkan hanya catatan HP lama. Untuk layanan mana ada bukti pernah berhasil masuk? Untuk layanan mana tabel ini belum memberi jawaban?
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+`grep ',Lama,' verifikasi.csv` memilih baris yang memuat nilai `Lama` di antara dua koma. Hasilnya `Sekolah,Lama,Aplikasi verifikasi,Teruji`. Tidak ada catatan email di HP lama. Itu belum membuktikan bahwa email gagal dibuka.
 
 </details>
 

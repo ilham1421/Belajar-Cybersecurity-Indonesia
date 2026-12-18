@@ -14,7 +14,7 @@ Bayangkan loket sekolah tidak bisa melayani murid. Bisa jadi petugas sedang memp
 ## 2. Inti gangguan layanan
 
 - **Ketersediaan** berarti layanan bisa dipakai saat dibutuhkan.
-- **Gejala** adalah masalah yang dialami pengguna, misalnya halaman tidak muncul.
+- **Gejala** adalah masalah yang dialami pengguna, misalnya halaman tidak muncul. **Cakupan** berarti siapa atau bagian layanan apa saja yang terdampak.
 - **DoS** (*Denial of Service*) adalah serangan yang bertujuan mengganggu ketersediaan layanan bagi pengguna yang berhak.
 - **DDoS** (*Distributed Denial of Service*) adalah bentuk DoS yang berasal dari banyak sumber yang tersebar.
 
@@ -98,7 +98,7 @@ C. Fakta: ... | Kesimpulan: ... | Tindakan: ...
 
 ## 5. Lab praktik: tugas harus masuk sebelum pukul 12.00
 
-**Analisis:** sekolah mengumumkan perawatan sampai 13.00. Tugas berisi data pribadi dan harus masuk pukul 12.00. Dari [catatan layanan rekaan](../bahan-lab/web.csv), cari bukti yang bisa kamu laporkan. Kode `503` berarti layanan sementara tidak dapat memenuhi permintaan.
+**Analisis:** sekolah mengumumkan perawatan sampai 13.00. Tugas berisi data pribadi dan harus masuk pukul 12.00. Duga apakah semua halaman akan terganggu pada waktu yang sama. Di [catatan layanan rekaan](../bahan-lab/web.csv), `503` berarti layanan sementara tidak dapat memenuhi permintaan, sedangkan `200` berarti permintaan berhasil.
 
 **Praktik mandiri di Kali:** buat dua tampilan dari log. Satu menunjukkan perubahan hasil halaman `Tugas` sepanjang waktu. Satu lagi membandingkan semua layanan pada jam pertama gangguan terlihat. Catat kapan `503` pertama terlihat, kapan `200` terlihat lagi, dan bagian mana yang masih berfungsi. Jangan mengirim permintaan ke situs.
 
@@ -112,11 +112,18 @@ head -n 1 web.csv
 grep ',Tugas,' web.csv | cut -d, -f1,5
 ```
 
-Setelah menemukan waktu pertama, cari semua layanan pada waktu itu. Contoh untuk pukul 11.50: `^` berarti awal baris dan `[.]` berarti titik.
+**Arti tiap baris:**
+
+1. `head -n 1` menampilkan satu baris teratas `web.csv`. Gunakan judulnya untuk menemukan posisi jam, layanan, dan kode.
+2. `grep ',Tugas,'` memilih baris dengan nilai `Tugas` di antara dua koma. `|` meneruskan hasil ke `cut`. Opsi `-d,` menetapkan koma sebagai pemisah. `-f1,5` mengambil kolom 1 dan 5, yaitu jam dan kode.
+
+Setelah menemukan waktu pertama, cari semua layanan pada waktu itu. Contoh untuk pukul 11.50:
 
 ```bash
 grep '^11[.]50,' web.csv | cut -d, -f2,5
 ```
+
+**Artinya:** `grep` memilih baris yang dimulai dengan `11.50,`. Tanda `^` berarti awal baris, `[.]` berarti titik biasa, dan koma mengakhiri kolom jam. `| cut -d, -f2,5` menampilkan kolom 2 dan 5 dari hasil tadi. Sekarang kamu bisa membandingkan **layanan dan kode** pada jam yang sama tanpa membuka situs.
 
 </details>
 
@@ -127,11 +134,45 @@ grep '^11[.]50,' web.csv | cut -d, -f2,5
 Sebelum mengecek, tandai pilihanmu tentang cara mengumpulkan tugas: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika baris yang muncul hanya untuk satu layanan padahal kamu ingin membandingkan beberapa layanan, mulai pencarian kedua dari `web.csv` lagi. Jangan gunakan daftar yang sudah disaring untuk `Tugas`. Cocokkan penulisan jam: berkas ini memakai titik, bukan titik dua.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** Tugas menunjukkan `503` pukul 11.50 dan 11.52, kemudian `200` pukul 13.00. Jadwal masih memberi `200` pukul 11.50. Catatan ini tidak membuktikan DDoS, seluruh portal mati, atau gangguan berlangsung terus di antara dua pengamatan.
+**Contoh hasil** untuk halaman Tugas sepanjang waktu:
+
+```text
+11.49,200
+11.50,503
+11.52,503
+13.00,200
+```
+
+Hasil untuk semua layanan yang tercatat pukul 11.50:
+
+```text
+Tugas,503
+Jadwal,200
+```
+
+**Cara membaca:** daftar pertama membandingkan waktu untuk satu layanan. Daftar kedua membandingkan layanan pada satu waktu. Tugas belum bisa melayani permintaan pukul 11.50, tetapi Jadwal masih bisa.
+
+**Berhasil jika** kamu membedakan `503` pertama yang **tercatat** pukul 11.50 dari waktu awal gangguan yang belum diketahui. Pukul 13.00 terlihat `200` lagi. Catatan ini tidak membuktikan DDoS atau gangguan terus-menerus di antara dua pengamatan.
 
 **Praktik:** "Bu, halaman pengumpulan belum bisa dibuka dan perawatan dijadwalkan sampai pukul 13.00. Karena batasnya pukul 12.00, bolehkah kami memakai jalur pribadi yang Ibu tunjuk atau mengumpulkan setelah portal pulih?"
+
+</details>
+
+**Tantangan mandiri:** seorang teman mengatakan halaman Jadwal masih berfungsi pukul 11.52. Ubah waktu di pencarian kedua menjadi 11.52. Catat layanan yang muncul, lalu putuskan apakah pernyataan temanmu terbukti, terbantahkan, atau belum bisa dinilai.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+Pola `'^11[.]52,'` memilih baris yang diawali jam 11.52 dan koma. Setelah memilih kolom layanan dan kode, hanya `Tugas,503` yang terlihat. Tidak ada pengamatan Jadwal pada menit itu. Pernyataan tersebut **belum bisa dinilai** dari catatan ini.
 
 </details>
 

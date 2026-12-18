@@ -13,7 +13,7 @@ Nara menunjukkan kartu pelajar di perpustakaan. Kartu itu mengenalkan Nara kepad
 
 ## 2. Inti hak akses
 
-- **Autentikasi:** memastikan identitas pengguna saat masuk.
+- **Login** berarti masuk ke akun. **Autentikasi** adalah pemeriksaan bukti identitas saat masuk.
 - **Otorisasi:** memeriksa apakah suatu tindakan diperbolehkan.
 - **Peran:** tugas pengguna, misalnya murid atau guru.
 - **Izin minimum:** memberi wewenang secukupnya agar tugas bisa selesai.
@@ -106,7 +106,7 @@ Nara adalah pemilik rapor, jadi ia bisa membaca. Guru kelas Nara harus bisa meli
 
 ## 5. Lab praktik: bantuan satu hari
 
-**Analisis:** kamu berperan sebagai guru. Nara hanya bertugas mencatat penerimaan rapor sampai sore. Buka [tabel kelas rekaan](../bahan-lab/kelas.csv). Pilih dua kolom yang ia butuhkan.
+**Analisis:** kamu berperan sebagai guru. Nara hanya bertugas mencatat penerimaan rapor sampai sore. Buka [tabel kelas rekaan](../bahan-lab/kelas.csv). Pilih dua kolom yang ia butuhkan. Duga apakah jumlah murid harus berubah ketika kolom lain disisihkan.
 
 **Praktik di Kali:** baca baris judul. Nomori kolom mulai dari 1. Tentukan dua nomor yang sesuai tugas Nara sebelum melanjutkan.
 
@@ -114,7 +114,9 @@ Nara adalah pemilik rapor, jadi ia bisa membaca. Guru kelas Nara harus bisa meli
 head -n 1 kelas.csv
 ```
 
-Simpan daftar terpisah di folder baru. `cut` memilih kolom. `-d,` menandai koma sebagai pemisah, `-f1,3` mengambil kolom pertama dan ketiga. Cocokkan dengan pilihanmu.
+**Artinya:** `head` membaca dari atas. `-n 1` meminta satu baris saja dari `kelas.csv`. Setiap koma di baris judul memisahkan dua nama kolom.
+
+Simpan daftar terpisah di folder baru. Cocokkan kolom hasilnya dengan pilihanmu.
 
 ```bash
 lab=$(mktemp -d "$HOME/nara05-XXXXXX")
@@ -123,6 +125,13 @@ cat "$lab/penerima.csv"
 head -n 1 kelas.csv
 ```
 
+**Arti tiap baris:**
+
+1. `mktemp -d` membuat folder baru di `$HOME` dengan nama berawalan `nara05-`. Enam `X` diganti karakter acak. `lab=$(...)` menyimpan alamatnya agar bisa dipakai lewat `$lab`.
+2. `cut` memilih kolom dari `kelas.csv`. `-d,` berarti pemisahnya koma. `-f1,3` mengambil kolom 1 dan 3 saja. `>` menulis hasil ke `penerima.csv` di folder baru, bukan ke tabel asli.
+3. `cat` menampilkan semua baris `penerima.csv`. Periksa judul dan isi tiap kolom.
+4. `head -n 1` menampilkan lagi judul tabel **asli**. Bandingkan jumlah dan nama kolomnya dengan judul daftar baru.
+
 **Kreasi:** hitung murid tanpa menghitung judul. Baca setiap baris hasil, bukan judul saja. Tulis petunjuk singkat tentang bagian yang boleh diisi Nara dan kapan tugasnya selesai. Jangan bagikan berkas.
 
 **Bukti praktik:** `05.5 | Jumlah murid: ... | Kolom sebelum/sesudah: ... | Yang saya keluarkan: ... | Setelah tugas selesai: ...`
@@ -130,11 +139,39 @@ head -n 1 kelas.csv
 Sebelum mengecek, tandai pilihan izin untuk Nara: `yakin` atau `ragu`.
 
 <details>
+<summary>Jika hasil berbeda</summary>
+
+Jika setelah `cut` layar kosong, hasilnya diarahkan ke berkas oleh `>`. Baca berkas tujuan dengan baris `cat`. Jika semua kolom ikut muncul, periksa koma setelah `-d` dan pastikan yang dibaca `penerima.csv`, bukan `kelas.csv`. Jangan menulis hasil ke berkas sumber.
+
+</details>
+
+<details>
 <summary>Cek hasil lab tahap 5</summary>
 
-**Berhasil jika** empat murid tetap ada, tetapi hanya `Murid` dan `Diterima` yang tersisa di `penerima.csv`. Berkas sumber masih punya empat kolom. Jika nilai muncul di daftar baru, cek nomor yang kamu pilih. Membuat daftar terbatas tidak mengubah izin berkas sumber.
+**Contoh hasil** saat membaca `penerima.csv`:
+
+```text
+Murid,Diterima
+Nara,Ya
+Dita,Belum
+Bayu,Ya
+Sari,Belum
+```
+
+**Cara membaca:** baris pertama berisi dua judul. Empat baris di bawahnya adalah murid. Pada `Dita,Belum`, kata kedua menunjukkan status penerimaan, bukan nilai.
+
+**Berhasil jika** keempat murid tetap ada tanpa nilai atau saran, sementara sumber masih punya empat kolom. Membuat daftar terbatas tidak mengubah izin berkas sumber.
 
 **Praktik:** Nara cukup mengisi status penerimaan, tanpa izin pada daftar nilai. Sore hari guru memeriksa hasil lalu mencabut akses sementara. Ini menjaga kerahasiaan dan keutuhan data.
+
+</details>
+
+**Tantangan mandiri:** petugas hanya perlu jumlah rapor yang belum diterima. Dari `kelas.csv`, tampilkan kolom status saja di terminal, tanpa `>` dan tanpa nama murid. Hitung `Belum`, lalu tulis jawaban satu angka.
+
+<details>
+<summary>Cek tantangan mandiri</summary>
+
+`cut -d, -f3 kelas.csv` memisahkan kolom dengan koma (`-d,`) dan menampilkan kolom ketiga saja (`-f3`). Abaikan judul `Diterima`. Ada **2** baris `Belum`. Petugas cukup menerima angka itu.
 
 </details>
 
